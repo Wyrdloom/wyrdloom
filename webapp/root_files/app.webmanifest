@@ -1,0 +1,67 @@
+{
+  "name": "Wyrdloom Studios",
+  "short_name": "Wyrdloom",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#FF2E46",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "Logo.webp",
+      "type": "image/webp",
+      "sizes": "512x512",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "Logo_48.webp",
+      "type": "image/webp",
+      "sizes": "48x48"
+    },
+    {
+      "src": "Logo_72.webp",
+      "type": "image/webp",
+      "sizes": "72x72"
+    },
+    {
+      "src": "Logo_96.webp",
+      "type": "image/webp",
+      "sizes": "96x96"
+    },
+    {
+      "src": "Logo_128.webp",
+      "type": "image/webp",
+      "sizes": "128x128"
+    },
+    {
+      "src": "Logo_144.webp",
+      "type": "image/webp",
+      "sizes": "144x144"
+    },
+    {
+      "src": "Logo_192.webp",
+      "type": "image/webp",
+      "sizes": "192x192"
+    },
+    {
+      "src": "Logo_256.webp",
+      "type": "image/webp",
+      "sizes": "256x256"
+    },
+    {
+      "src": "Logo_384.webp",
+      "type": "image/webp",
+      "sizes": "384x384"
+    },
+    {
+      "src": "apple-icon.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "ms-icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

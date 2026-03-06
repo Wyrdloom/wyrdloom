@@ -1,0 +1,26 @@
+:root {
+	--color-black: #101010;
+	--color-white: #FFFFFF;
+	--color-background: #333333;
+	--color-background-offset: var(--color-white);
+	--color-title: #a8823a;
+	--color-title-offset: var(--color-white);
+	--color-primary: #105727;
+	--color-primary-offset: var(--color-white);
+	--color-secondary: #1132c7;
+	--color-secondary-offset: var(--color-white);
+	--color-tertiary: #640f60;
+	--color-tertiary-offset: var(--color-white);
+	--color-info: #276394;
+	--color-info-offset: var(--color-white);
+	--color-success: #1b7012;
+	--color-success-offset: var(--color-white);
+	--color-warning: rgb(156, 61, 14);
+	--color-warning-offset: var(--color-white);
+	--color-danger: rgb(117, 6, 6);
+	--color-danger-offset: var(--color-white);
+	--color-active: var(--color-info);
+	--color-active-offset: var(--color-info-offset);
+	--color-button: var(--color-info);
+	--color-button-offset: var(--color-info-offset);
+}

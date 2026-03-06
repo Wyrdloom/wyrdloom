@@ -1,0 +1,11 @@
+{
+    "appName": "Wyrdloom Studios",
+    "appCompanyPossessive": "Wyrdloom Studios'",
+    "appCompanySingular": "Wyrdloom Studios",
+    "appApi": "https://api.myfi.ws",
+    "rolesApi": "user/roles",
+    "dynNavRoutes": [
+        "/content",
+        "/forms"
+    ]
+}
