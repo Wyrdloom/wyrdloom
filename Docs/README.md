@@ -1,6 +1,6 @@
 # Faryn The Game
 
-[Version: 0.1.7](https://github.com/StoicDreams/FarynTheGame)
+[Version: 0.1.8](https://github.com/StoicDreams/FarynTheGame)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
