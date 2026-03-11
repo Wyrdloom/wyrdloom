@@ -2,6 +2,14 @@
 <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
 		<loc>https://www.farynthegame.com/</loc>
-		<lastmod>2026-03-06</lastmod>
+		<lastmod>2026-03-11</lastmod>
+	</url>
+	<url>
+		<loc>https://www.farynthegame.com/faryn</loc>
+		<lastmod>2026-03-11</lastmod>
+	</url>
+	<url>
+		<loc>https://www.farynthegame.com/fabric</loc>
+		<lastmod>2026-03-11</lastmod>
 	</url>
 </urlset>

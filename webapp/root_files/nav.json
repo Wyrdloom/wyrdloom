@@ -3,5 +3,15 @@
         "name": "Home",
         "icon": "emoji-house|theme:title|shape:circle|backing|inverted",
         "url": "/"
+    },
+    {
+        "name": "Faryn",
+        "icon": "emoji-crossed_swords|theme:primary|shape:circle|backing|inverted",
+        "url": "/faryn"
+    },
+    {
+        "name": "Engine",
+        "icon": "emoji-hammer_and_wrench|theme:secondary|shape:circle|backing|inverted",
+        "url": "/fabric"
     }
 ]
