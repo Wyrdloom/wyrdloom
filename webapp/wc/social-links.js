@@ -9,7 +9,7 @@ webui.define('app-social-links', {
                 <a class="pa-1" title="Sponser us to help support development" href="https://github.com/sponsors/Wyrdloom">
                 <webui-icon icon="dollar|shape:badge|bordered"></webui-icon>
                 </a>
-                <a class="pa-1" title="Join us on Discord" href="https://discord.gg/3NdqnKHjNm">
+                <a class="pa-1" title="Join us on Discord" href="https://discord.gg/YBMgQgYvtb">
                 <webui-icon icon="discord"></webui-icon>
                 </a>
                 <a class="pa-1" title="Link to Wyrdloom Studios on Instagram" href="https://www.instagram.com/wyrdloomstudios">
