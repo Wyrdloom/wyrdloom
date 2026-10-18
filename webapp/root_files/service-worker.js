@@ -7,7 +7,7 @@ self.addEventListener('fetch', event => {
         url.protocol === 'tauri:' ||
         url.hostname === 'ipc.localhost' ||
         url.hostname === 'tauri.localhost' ||
-        url.hostname === '127.0.0.1' ||
+        url.hostname.startsWith('127') ||
         url.hostname === 'localhost'
     ) {
         return;
@@ -15,21 +15,14 @@ self.addEventListener('fetch', event => {
     if (!event.request.url.startsWith('http')) {
         return;
     }
+    if (!allowCache(event.request)) {
+        return;
+    }
     event.respondWith(onFetch(event))
 });
-function get_uuid() {
-    try {
-        return crypto.randomUUID();
-    } catch (ex) {
-        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-            let r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-            return v.toString(16);
-        });
-    }
-}
-const currentVersion = `_${get_uuid()}`;
+const cachePostfix = location.host.startsWith('localhost') ? `${Date.now()}` : (new Date()).toISOString().split('T')[0].replace(/-/g, '');
 const cacheNamePrefix = 'offline-cache-';
-const cacheName = `${cacheNamePrefix}${currentVersion}`;
+const cacheName = `${cacheNamePrefix}${cachePostfix}`;
 async function onInstall(event) {
     self.skipWaiting();
 }
@@ -40,17 +33,13 @@ async function onActivate(event) {
         .map(key => caches.delete(key)));
     await self.clients.claim();
 }
-
 async function onFetch(event) {
     let request = applyCacheBusting(event.request);
-    if (!allowCache(request)) {
-        return fetch(request);
-    }
     const cache = await caches.open(cacheName);
-    const cachedResponse = await cache.match(request);
+    const cachedResponse = await cache.match(event.request);
     const networkFetchPromise = fetch(request).then(networkResponse => {
         if (networkResponse && networkResponse.ok) {
-            cache.put(request, networkResponse.clone());
+            cache.put(event.request, networkResponse.clone());
         }
         return networkResponse;
     }).catch(error => {
@@ -62,16 +51,8 @@ async function onFetch(event) {
     }
     return networkFetchPromise;
 }
-function urlNeedsCaching(url) {
-    if (url.startsWith('https://cdn.myfi.ws')) return false;
-    if (url.startsWith('http://127.0.0.1:1426')) return false;
-    return true;
-}
 function applyCacheBusting(request) {
     try {
-        if (urlNeedsCaching(request.url)) {
-            return request;
-        }
         const url = new URL(request.url);
         url.searchParams.set('_', cacheName);
         return new Request(url.toString(), request);
