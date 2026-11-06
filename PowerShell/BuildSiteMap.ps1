@@ -1,5 +1,5 @@
 
-$domain = "https://www.farynthegame.com"
+$domain = "https://www.wyrdloom.com"
 
 $urls = [System.Collections.ArrayList]@();
 

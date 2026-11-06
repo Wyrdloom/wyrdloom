@@ -4,4 +4,4 @@ Allow: /nogooglebot/
 User-agent: *
 Allow: /
 
-Sitemap: https://www.farynthegame.com/sitemap.xml
+Sitemap: https://www.wyrdloom.com/sitemap.xml

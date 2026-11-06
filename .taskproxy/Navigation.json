@@ -1,0 +1,14 @@
+[
+  {
+    "name": "LocalHost",
+    "icon": "emoji-desktop_computer",
+    "url": "/8ccde313-884c-4480-b329-c84f7d8e1290",
+    "children": null
+  },
+  {
+    "name": "Tests",
+    "icon": "emoji-balance_scale",
+    "url": "/d1ce66b3-f0d4-4e78-932c-13198cf505e5",
+    "children": null
+  }
+]

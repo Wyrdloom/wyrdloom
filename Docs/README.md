@@ -1,17 +1,10 @@
-# Faryn The Game
+# Wyrdloom Studios
 
-[Version: 0.1.12](https://github.com/StoicDreams/FarynTheGame)
+[Version: 0.1.13](https://github.com/Wyrdloom/wyrdloom)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
-Website for RPG game - Faryn.
-
-## Ideas
-
-* Host developer diary for game development.
-* Display screenshots and content related to the game.
-* Create digital comic for game that delves into history/backstory of game.
-* Stories of digital comic could involve random characters and events.
+Game Development Studio
 
 ## Development
 
@@ -24,7 +17,7 @@ Before running this project, follow the [Web CLI Setup](https://webui.stoicdream
 To run the project locally, you can use the following command:
 
 ```terminal:Run the project from the root directory
-./PowerShell/RunLocal.ps1 -port 3210
+./PowerShell/RunLocal.ps1
 ```
 
 ## Author
