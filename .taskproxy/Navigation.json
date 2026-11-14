@@ -1,19 +1,19 @@
 [
   {
     "name": "LocalHost",
-    "icon": "emoji-desktop_computer",
+    "icon": "desktop",
     "url": "/8ccde313-884c-4480-b329-c84f7d8e1290",
     "children": null
   },
   {
     "name": "Tests",
-    "icon": "emoji-balance_scale",
+    "icon": "test",
     "url": "/d1ce66b3-f0d4-4e78-932c-13198cf505e5",
     "children": null
   },
   {
     "name": "Release",
-    "icon": "emoji-package",
+    "icon": "rocket",
     "url": "/33890316-16fb-48ec-95fe-daf7a922247d",
     "children": null
   }

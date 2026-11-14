@@ -1,17 +1,17 @@
 [
     {
         "name": "Home",
-        "icon": "circle_emoji-house|theme:title|backing|inverted",
+        "icon": "circle_home|theme:title|backing|inverted",
         "url": "/"
     },
     {
         "name": "Faryn",
-        "icon": "circle_emoji-crossed_swords|theme:primary|backing|inverted",
+        "icon": "circle_swords|theme:primary|backing|inverted",
         "url": "/faryn"
     },
     {
         "name": "Engine",
-        "icon": "circle_emoji-hammer_and_wrench|theme:secondary|backing|inverted",
+        "icon": "circle_cube|theme:secondary|backing|inverted",
         "url": "/fabric"
     }
 ]
