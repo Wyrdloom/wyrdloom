@@ -5,7 +5,7 @@ const links = page => page.locator('app-social-links a');
 test('the footer links to the studio\'s pages, each with a name', async ({ page }) => {
     await openPage(page, '/');
     await expect(links(page)).toHaveCount(3);
-    expect(await links(page).evaluateAll(anchors => anchors.map(a => a.href))).toEqual([
+    await expect.poll(() => links(page).evaluateAll(anchors => anchors.map(a => a.href))).toEqual([
         'https://github.com/sponsors/Wyrdloom',
         'https://discord.gg/YBMgQgYvtb',
         'https://www.instagram.com/wyrdloomstudios',
