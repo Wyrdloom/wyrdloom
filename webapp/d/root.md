@@ -1,4 +1,4 @@
-<webui-data data-page-title="{APP_NAME}" data-page-subtitle=""></webui-data>
+<webui-data data-page-title="{APP_NAME}" data-page-subtitle="" data-page-description="Wyrdloom Studios is a game studio hard at work on its first title, Faryn. Follow the game and the studio, with a YouTube channel on how it is made."></webui-data>
 
 <webui-sideimage src="/Logo.webp" class="my-3">
     <webui-page-segment elevation="10" class="container">

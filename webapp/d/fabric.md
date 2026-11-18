@@ -1,4 +1,4 @@
-<webui-data data-page-title="Fabric Engine" data-page-subtitle=""></webui-data>
+<webui-data data-page-title="Fabric Engine" data-page-subtitle="" data-page-description="Fabric Engine is the in-house game engine Wyrdloom builds in Rust, and why owning the technology lets the studio shape its games and tools."></webui-data>
 
 <webui-page-segment elevation="10">
     Fabric Engine is our in-house game engine, built from the ground up in Rust to provide a powerful and efficient platform for game and tool development.

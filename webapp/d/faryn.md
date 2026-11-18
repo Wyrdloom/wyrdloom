@@ -1,4 +1,4 @@
-<webui-data data-page-title="Faryn" data-page-subtitle=""></webui-data>
+<webui-data data-page-title="Faryn" data-page-subtitle="" data-page-description="Faryn is Wyrdloom Studios first game: a retro inspired action-adventure with fast combat, puzzles, secrets, and a colorful world, now in development."></webui-data>
 
 <webui-page-segment elevation="10">
     Faryn is an action-adventure game currently in development at Wyrdloom Studios, inspired by the classic 8-bit and 16-bit games of the past, but with modernized graphics and controls. Faryn takes place in a vibrant and colorful world filled with unique characters, challenging enemies, and exciting adventures.
