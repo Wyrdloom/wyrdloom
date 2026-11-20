@@ -229,7 +229,8 @@ export function themeVariables(css) {
 export function normalizeThemeValue(value) {
     const color = colorToRgb(value.trim());
     if (color) return `rgba(${color.rgb.join(',')},${+color.alpha.toFixed(3)})`;
-    return value.replace(/\s+/g, '').toLowerCase();
+    // Minifiers shorten numbers (0.01em becomes .01em, 1.50 becomes 1.5), so numbers compare by value.
+    return value.replace(/(?<![\w#.])(\d*\.\d+|\d+)/g, n => String(+n)).replace(/\s+/g, '').toLowerCase();
 }
 
 function colorToRgb(value) {

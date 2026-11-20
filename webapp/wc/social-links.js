@@ -6,7 +6,7 @@ webui.define('app-social-links', {
         if (!t.innerHTML) {
             t.innerHTML = webui.trimLinePreTabs(`
             <webui-paper class="mx-a">
-                <a class="pa-1" title="Sponser us to help support development" href="https://github.com/sponsors/Wyrdloom">
+                <a class="pa-1" title="Sponsor us to help support development" href="https://github.com/sponsors/Wyrdloom">
                 <webui-icon icon="badge_dollar|bordered"></webui-icon>
                 </a>
                 <a class="pa-1" title="Join us on Discord" href="https://discord.gg/YBMgQgYvtb">
