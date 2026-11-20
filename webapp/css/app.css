@@ -1,15 +1,23 @@
+/*
+ * Wyrdloom Studios theme: Royal Weave colors with the Voxel Forge look (chosen 2026-11-20).
+ * Pixel headings, stepped pixel corners, chunky block buttons, and a faint isometric cube pattern, to match the voxel logo
+ * and Fabric Engine. A deep purple header bar with gold text, on a violet-black page.
+ */
 :root {
 	--color-black: #101010;
 	--color-white: #FFFFFF;
-	--color-background: #333333;
-	--color-background-offset: var(--color-white);
-	--color-title: #927132;
-	--color-title-offset: var(--color-white);
-	--color-primary: #105727;
+	/* Violet-black night */
+	--color-background: #120f1c;
+	--color-background-offset: #ECE8F4;
+	/* Royal purple bar, gold text */
+	--color-title: #4a2370;
+	--color-title-offset: #e2c77a;
+	/* The logo's three threads of fate, with the world's blue */
+	--color-primary: #2b7238;
 	--color-primary-offset: var(--color-white);
-	--color-secondary: #1132c7;
+	--color-secondary: #2a50b0;
 	--color-secondary-offset: var(--color-white);
-	--color-tertiary: #640f60;
+	--color-tertiary: #7d2f8c;
 	--color-tertiary-offset: var(--color-white);
 	--color-info: #276394;
 	--color-info-offset: var(--color-white);
@@ -19,8 +27,184 @@
 	--color-warning-offset: var(--color-white);
 	--color-danger: rgb(117, 6, 6);
 	--color-danger-offset: var(--color-white);
-	--color-active: var(--color-info);
-	--color-active-offset: var(--color-info-offset);
-	--color-button: var(--color-info);
-	--color-button-offset: var(--color-info-offset);
+	--color-active: var(--color-title);
+	--color-active-offset: var(--color-title-offset);
+	--color-button: var(--color-primary);
+	--color-button-offset: var(--color-primary-offset);
+	--color-gold: #e2c77a;
+	--color-surface: #1e1830;
+	--color-ledge: #2a1240;
+
+	--font-pixel: "Pixelify Sans", "Courier New", monospace;
+	--corners: 0px;
+	--corners-small: 0px;
+	--link-shadow: 0 0 0 transparent;
+	--pixel: 8px;
+	/* Stepped corners, one pixel block deep. Set --pixel on an element for smaller steps. */
+	--pixel-corners: polygon(0 var(--pixel), var(--pixel) var(--pixel), var(--pixel) 0, calc(100% - var(--pixel)) 0, calc(100% - var(--pixel)) var(--pixel), 100% var(--pixel), 100% calc(100% - var(--pixel)), calc(100% - var(--pixel)) calc(100% - var(--pixel)), calc(100% - var(--pixel)) 100%, var(--pixel) 100%, var(--pixel) calc(100% - var(--pixel)), 0 calc(100% - var(--pixel)));
+
+	/* Framework theme hooks */
+	--heading-color: var(--color-gold);
+	--heading-rule: color-mix(in srgb, var(--color-gold) 30%, transparent);
+	--heading-spacing: 0.01em;
+	--segment-background: var(--color-surface);
+	--segment-clip: var(--pixel-corners);
+}
+
+/* A faint isometric cube pattern behind the page */
+body,
+webui-app {
+	background-color: var(--color-background);
+	background-image:
+		linear-gradient(30deg, rgba(255, 255, 255, .025) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, .025) 87.5%),
+		linear-gradient(150deg, rgba(255, 255, 255, .025) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, .025) 87.5%),
+		linear-gradient(90deg, rgba(0, 0, 0, .12) 50%, transparent 50%);
+	background-size: 40px 70px;
+}
+
+/* Headings and every control use the pixel font: nav, buttons, links, the header and footers, and the sign-in button.
+   Body text stays in the readable system font. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+header[slot="header"],
+footer[slot="footer"],
+footer[slot="content-footer"],
+webui-drawer,
+webui-nav-link>a,
+webui-card>header,
+webui-button,
+webui-link,
+webui-next-page,
+webui-myfi-info,
+webui-tabs,
+button,
+.btn {
+	font-family: var(--font-pixel);
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 700;
+}
+
+/* Header: the purple bar sits on a pixel ledge */
+header[slot="header"] {
+	box-shadow: 0 5px 0 var(--color-ledge), 0 7px 0 color-mix(in srgb, var(--color-gold) 45%, transparent);
+	z-index: 1;
+}
+
+header[slot="header"] h1 {
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+/* Large headings get a hard pixel shadow */
+:where(webui-app, webui-content, .readable-content, .content, webui-page-segment)>h2 {
+	text-shadow: 3px 3px 0 #000;
+}
+
+webui-page-segment h2 {
+	color: var(--color-gold);
+	margin: 0 0 0.4em;
+	font-size: clamp(1.4em, 4vw, 2em);
+	line-height: 1.1;
+}
+
+/* Nav links are blocks; the current page sits on a ledge */
+webui-nav-link>a {
+	font-size: 1.1em;
+}
+
+webui-nav-link.theme-active {
+	box-shadow: 0 4px 0 var(--color-ledge);
+}
+
+/* Cards and buttons get the stepped corners and a pressed block edge */
+webui-card {
+	clip-path: var(--pixel-corners);
+	--color-surface: var(--color-surface);
+}
+
+webui-card>header[class*="theme-"] {
+	color: color-mix(in srgb, var(--theme-color) 25%, var(--color-white));
+	font-size: 1.15em;
+	font-weight: 700;
+}
+
+webui-page-segment {
+	padding: calc(3 * var(--padding));
+}
+
+webui-button {
+	--pixel: 4px;
+	padding: 0.55em 1.2em;
+	clip-path: var(--pixel-corners);
+	font-size: 1.1em;
+	box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .35), inset 0 3px 0 rgba(255, 255, 255, .15);
+}
+
+webui-button:hover {
+	filter: brightness(1.12);
+}
+
+webui-button:focus-visible {
+	clip-path: none;
+}
+
+
+/* The sign-in button is a block button too */
+webui-myfi-info {
+	--pixel: 4px;
+	clip-path: var(--pixel-corners);
+	border-radius: 0;
+	box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .35), inset 0 2px 0 rgba(255, 255, 255, .15);
+}
+
+webui-myfi-info:focus-visible {
+	clip-path: none;
+}
+
+/* The newsletter signup in the footer is a pixel panel, with a block button */
+webui-newsletter {
+	max-width: 640px;
+	margin: calc(3 * var(--padding)) auto;
+	padding: calc(3 * var(--padding));
+	background-color: var(--color-surface);
+	clip-path: var(--pixel-corners);
+}
+
+webui-newsletter::part(title) {
+	font-family: var(--font-pixel);
+	color: var(--color-gold);
+	text-shadow: 2px 2px 0 #000;
+}
+
+webui-newsletter::part(description) {
+	font-family: var(--typography-family);
+}
+
+webui-newsletter::part(input) {
+	font-family: var(--typography-family);
+	border-radius: 0;
+	border-color: color-mix(in srgb, var(--color-gold) 50%, transparent);
+	background-color: var(--color-background);
+}
+
+webui-newsletter::part(button) {
+	font-family: var(--font-pixel);
+	font-size: 1.1em;
+	background-color: var(--color-primary);
+	color: var(--color-primary-offset);
+	border-radius: 0;
+	clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+	box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .35), inset 0 3px 0 rgba(255, 255, 255, .15);
+}
+
+webui-newsletter::part(button):focus-visible {
+	clip-path: none;
 }

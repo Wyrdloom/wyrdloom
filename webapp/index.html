@@ -17,7 +17,7 @@
 			gtag('config', 'G-W5621ECL1V');
 		}
 	</script>
-	<title>Faryn the game information</title>
+	<title>Wyrdloom Studios</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
@@ -41,6 +41,9 @@
 		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
 		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
 	</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 	<link href="css/app.min.css" rel="stylesheet" />
 	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
 
@@ -58,13 +61,13 @@
 	<link data-trunk href="src-js/worker.js" rel="copy-file" data-target-path="/" />
 	<!--End Web Worker-->
 
-	<meta name="theme-color" content="#FF2E46" />
+	<meta name="theme-color" content="#4a2370" />
 
 	<meta name="author" content="Erik Gassler">
 	<meta name="description" content="Game development studio.">
 
 	<meta property="og:image" content="https://www.wyrdloom.com/Logo.webp">
-	<meta property="og:title" content="Faryn the game information">
+	<meta property="og:title" content="Wyrdloom Studios">
 	<meta property="og:url" content="https://www.wyrdloom.com/">
 	<meta property="og:description" content="Game development studio.">
 </head>
@@ -84,7 +87,7 @@
 			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
 				<webui-icon icon="hamburger"></webui-icon>
 			</button>
-			<h1 data-subscribe="page-title:innerHTML">Faryn</h1>
+			<h1 data-subscribe="page-title:innerHTML">Wyrdloom Studios</h1>
 			<h2 data-subscribe="page-subtitle:innerHTML"></h2>
 			<webui-flex grow></webui-flex>
 			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
@@ -99,6 +102,7 @@
 		<noscript>Javascript is required to view this site</noscript>
 		<webui-page-footer copyright="2026" company="Wyrdloom Studios">
 			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="6f2954c2-620b-4769-af14-8de42724e02e"></webui-newsletter>
 			<webui-flex class="my-3" justify="center" wrap>
 				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About {APP_NAME}</webui-link>
 				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact {COMPANY_SINGULAR}</webui-link>

@@ -3,8 +3,8 @@
   "short_name": "Wyrdloom",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#FF2E46",
+  "background_color": "#120f1c",
+  "theme_color": "#4a2370",
   "prefer_related_applications": false,
   "icons": [
     {
