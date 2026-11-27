@@ -7,6 +7,29 @@
 </webui-page-segment>
 
 <webui-page-segment elevation="10">
+    <h2>Fabric Creator</h2>
+    <p>Fabric Creator is our desktop editor, built on Fabric Engine. Every model, map, and room in Faryn is made and tested in it, drawn by the same ray-traced voxel renderer the game uses.</p>
+    <webui-gallery card-width="150">
+        <webui-image-stack title="Fabric Creator's Game view" rotate offset-x="48" offset-y="36">
+            <img src="/img/fabric/creator-game-render.webp" alt="Fabric Creator's Render View, playing Faryn in the Game view">
+            <img src="/img/fabric/creator-game-tools.webp" alt="Fabric Creator's toolbox in the Game view: game, project, tile map, model, and studio tools side by side">
+        </webui-image-stack>
+        <webui-image-stack title="Fabric Creator's Map view" rotate offset-x="48" offset-y="36">
+            <img src="/img/fabric/creator-map-render.webp" alt="Fabric Creator's Render View, painting the world's tile map">
+            <img src="/img/fabric/creator-map-tools.webp" alt="Fabric Creator's toolbox in the Map view, with the tile map's layers, brush, and palette">
+        </webui-image-stack>
+        <webui-image-stack title="Fabric Creator's Model view" rotate offset-x="48" offset-y="36">
+            <img src="/img/fabric/creator-goblin-render.webp" alt="Fabric Creator's Render View, showing the goblin model">
+            <img src="/img/fabric/creator-goblin-tools.webp" alt="Fabric Creator's toolbox in the Model view, with the goblin's creature settings and hitboxes">
+        </webui-image-stack>
+        <webui-image-stack title="Fabric Creator's Studio" rotate offset-x="48" offset-y="36">
+            <img src="/img/fabric/creator-studio-render.webp" alt="Fabric Creator's Render View, posing the armor for its picture in the game's manual">
+            <img src="/img/fabric/creator-studio-tools.webp" alt="Fabric Creator's toolbox in the Studio view">
+        </webui-image-stack>
+    </webui-gallery>
+</webui-page-segment>
+
+<webui-page-segment elevation="10">
     Fabric Engine is currently in the early stages of development, and we are focused on building out the core systems and features that will form the foundation of our engine. This includes things like rendering, physics, input handling, and more. We are also working on creating a robust set of tools and workflows to make it easy for our team to create and iterate on game content.
 
     Look forward to updates on the development of Fabric Engine, and stay tuned for more information on how we are using it to create our games and tools!
