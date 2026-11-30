@@ -7,13 +7,13 @@
 <webui-page-segment elevation="10">
     <h2>Screenshots</h2>
     <webui-gallery card-width="150">
-        <img src="/img/faryn/shrine.webp" alt="Faryn by the shore, near the first buildings">
-        <img src="/img/faryn/forest-goblin.webp" alt="Faryn meets a goblin among the trees">
-        <img src="/img/faryn/goblins.webp" alt="Goblins close in through the long grass">
-        <img src="/img/faryn/dirt-path.webp" alt="Faryn on a dirt path, with slimes and a shroomling nearby">
-        <img src="/img/faryn/torch-room.webp" alt="Faryn in a torch-lit room, with armor to pick up">
-        <img src="/img/faryn/manual-cover.webp" alt="The game's menus: Faryn's instruction booklet, open at the start">
-        <img src="/img/faryn/manual-map.webp" alt="The instruction booklet's world map and how to play">
+        <img src="https://www.farynthegame.com/img/faryn/shrine.webp" alt="Faryn by the shore, near the first buildings">
+        <img src="https://www.farynthegame.com/img/faryn/forest-goblin.webp" alt="Faryn meets a goblin among the trees">
+        <img src="https://www.farynthegame.com/img/faryn/goblins.webp" alt="Goblins close in through the long grass">
+        <img src="https://www.farynthegame.com/img/faryn/dirt-path.webp" alt="Faryn on a dirt path, with slimes and a shroomling nearby">
+        <img src="https://www.farynthegame.com/img/faryn/torch-room.webp" alt="Faryn in a torch-lit room, with armor to pick up">
+        <img src="https://www.farynthegame.com/img/faryn/manual-cover.webp" alt="The game's menus: Faryn's instruction booklet, open at the start">
+        <img src="https://www.farynthegame.com/img/faryn/manual-map.webp" alt="The instruction booklet's world map and how to play">
     </webui-gallery>
 </webui-page-segment>
 

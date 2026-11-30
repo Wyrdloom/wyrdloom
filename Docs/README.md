@@ -1,6 +1,6 @@
 # Wyrdloom Studios
 
-[Version: 0.1.38](https://github.com/Wyrdloom/wyrdloom)
+[Version: 0.1.39](https://github.com/Wyrdloom/wyrdloom)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
@@ -22,9 +22,9 @@ To run the project locally, you can use the following command:
 
 ## Author
 
-**[Erik Gassler](https://www.erikgassler.com) - [Stoic Dreams](https://www.stoicdreams.com)** - Forging solutions for tomorrow's software development.
+**[Erik Gassler](https://www.erikgassler.com) - [Wyrdloom Studios](https://wyrdloom.com)**
 
-**Support** - Visit [Stoic Dreams' GitHub Sponsor page](https://github.com/sponsors/StoicDreams) if you would like to provide support to Stoic Dreams.
+**Support** - Visit [Wyrdloom's GitHub Sponsor page](https://github.com/sponsors/Wyrdloom) if you would like to provide support to Wyrdloom Studios.
 
 ## License
 
