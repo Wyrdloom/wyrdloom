@@ -5,6 +5,11 @@
 </webui-page-segment>
 
 <webui-page-segment elevation="10">
+    <h2>Early gameplay demo</h2>
+    <webui-youtube video="NhVo5bzAjYU" label="Faryn early gameplay demo" width="960"></webui-youtube>
+</webui-page-segment>
+
+<webui-page-segment elevation="10">
     <h2>Screenshots</h2>
     <webui-gallery card-width="150">
         <img src="https://www.farynthegame.com/img/faryn/shrine.webp" alt="Faryn by the shore, near the first buildings">
