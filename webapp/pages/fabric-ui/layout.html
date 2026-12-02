@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5621ECL1V"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-W5621ECL1V');
+		}
+	</script>
+	<title>Fabric UI Layout: Fabric UI guide</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.webp?v=2d17f27770" rel="icon" type="image/webp" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=502eea9954">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/pixelify-sans.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=71cfa07b25" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#4a2370" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Each Fabric UI layout and container in its own section: rows, columns, groups, panels, frames, sections, trees, scroll areas, tabs, and flowing panels.">
+
+	<meta property="og:image" content="https://www.wyrdloom.com/Logo.webp">
+	<meta property="og:title" content="Fabric UI Layout: Fabric UI guide">
+	<meta property="og:url" content="https://www.wyrdloom.com/fabric-ui/layout">
+	<meta property="og:description" content="Each Fabric UI layout and container in its own section: rows, columns, groups, panels, frames, sections, trees, scroll areas, tabs, and flowing panels.">
+	<link rel="canonical" href="https://www.wyrdloom.com/fabric-ui/layout" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/social-links.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="a2094102c2">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<p>A <code>Ui</code> places each widget at its cursor and moves the cursor past it: down the page by default. Layout methods run a closure with a child <code>Ui</code> placed differently, then reserve the space it used, so they nest as deep as you like.</p>
+
+<h2>Rows and columns</h2>
+<h3><code>horizontal</code></h3>
+
+
+<img src="/img/fabric-ui/horizontal.webp" alt="Three buttons, One, Two and Three, in a row" width="340">
+
+<div>
+<p><code>horizontal&lt;R&gt;(&mut self, f: impl FnOnce(&mut Ui) -> R) -> R</code></p>
+<p>Places what's inside left to right on one row, and returns what its closure returns.</p>
+</div>
+
+<h3><code>horizontal_wrapped</code></h3>
+
+
+<img src="/img/fabric-ui/horizontal-wrapped.webp" alt="Ten small buttons named for kinds of ground, wrapped onto two rows" width="340">
+
+<div>
+<p><code>horizontal_wrapped&lt;R&gt;(&mut self, f: impl FnOnce(&mut Ui) -> R) -> R</code></p>
+<p>Left to right like <code>horizontal</code>, starting a new row when one is full.</p>
+</div>
+
+<h3><code>vertical</code> and <code>vertical_sized</code></h3>
+
+
+<img src="/img/fabric-ui/vertical.webp" alt="A texture, then the label Ground over a tile count, then Open and Rename buttons stacked in a column, all in one row" width="340">
+
+<div>
+<p><code>vertical&lt;R&gt;(&mut self, f: impl FnOnce(&mut Ui) -> R) -> R</code></p>
+<p>Top to bottom again, inside a row: a stack of widgets that sits beside others. <code>vertical_sized</code> makes the stack a set number of points wide.</p>
+</div>
+
+<h3><code>indent</code></h3>
+
+
+<img src="/img/fabric-ui/indent.webp" alt="World, with Layer 2 indented under it and Level 16 indented again" width="340">
+
+<div>
+<p><code>indent&lt;R&gt;(&mut self, f: impl FnOnce(&mut Ui) -> R) -> R</code></p>
+<p>Moves what's inside in by the theme's <code>indent</code>. Indents nest.</p>
+</div>
+
+<h3><code>columns</code></h3>
+
+
+<img src="/img/fabric-ui/columns.webp" alt="Three equal columns, Models, Maps and Sounds, each with a file count and an Open button" width="380">
+
+<div>
+<p><code>columns(&mut self, count: usize, f: impl FnMut(usize, &mut Ui))</code></p>
+<p>Splits the row into equal columns, and runs the closure once for each with its index. The row is as tall as its tallest column.</p>
+</div>
+
+<h2>Containers</h2>
+<h3><code>group</code></h3>
+
+
+<img src="/img/fabric-ui/group.webp" alt="A padded, rounded frame holding the label Brush and a Size slider" width="340">
+
+<div>
+<p><code>group&lt;R&gt;(&mut self, f: impl FnOnce(&mut Ui) -> R) -> R</code></p>
+<p>A padded, rounded frame in the theme's <code>group_bg</code>, as wide as the space it's in and as tall as what's in it.</p>
+</div>
+
+<h3><code>panel</code></h3>
+
+
+<img src="/img/fabric-ui/panel.webp" alt="A panel titled Brush holding a Size slider and a Pressure switch" width="340">
+
+<div>
+<p><code>panel&lt;R&gt;(&mut self, title: &str, f: impl FnOnce(&mut Ui) -> R) -> R</code></p>
+<p>A card with a title bar: a group with a name. A tool's settings are usually a few panels.</p>
+</div>
+
+<h3><code>frame</code></h3>
+
+
+<img src="/img/fabric-ui/frame.webp" alt="A deep purple frame holding a label, with a line below giving its height" width="340">
+
+<div>
+<p><code>frame&lt;R&gt;(&mut self, bg: Color, pad: f32, f: impl FnOnce(&mut Ui) -> R) -> (R, Rect)</code></p>
+<p>A frame in any color and padding. It returns its closure's result and its rectangle, for drawing beside it or making the whole frame something to drag.</p>
+</div>
+
+<h3><code>collapsing</code></h3>
+
+
+<img src="/img/fabric-ui/collapsing.webp" alt="Two sections: Open at first, showing its text, and Closed at first" width="340">
+
+
+<div>
+<p><code>collapsing&lt;R&gt;(&mut self, title: &str, default_open: bool, f: impl FnOnce(&mut Ui) -> R) -> CollapsingResponse&lt;R&gt;</code></p>
+<p>A header that shows or hides what's under it when clicked. It remembers whether it's open, under its title; when a title changes as the app runs (one with a count in it, say), <code>collapsing_with_id</code> remembers it under an id of your own. It returns the header's response, the body's result while open, and whether it's open. To keep sections open or shut from one run of your app to the next, save what <code>Context::open_sections</code> returns and pass it to <code>restore_open_sections</code> at startup.</p>
+</div>
+<h3><code>tree_node</code></h3>
+
+
+<img src="/img/fabric-ui/tree-node.webp" alt="A tree of Terrain, Actors and Lights, with Terrain open and selected" width="340">
+
+
+<div>
+<p><code>tree_node(&mut self, id_source: impl Hash, label: &str, selected: bool, has_children: bool, default_open: bool, children: impl FnOnce(&mut Ui)) -> Response</code></p>
+<p>One row of a tree: an arrow that opens its children when it has some, and a label drawn as selected or not. The arrow opens and closes the row by itself; clicking the label is yours to act on (here, it selects the row). Children are drawn by their closure, indented, while it's open, and can be tree rows themselves.</p>
+</div>
+<h3><code>scroll_area</code></h3>
+
+
+<img src="/img/fabric-ui/scroll-area.webp" alt="A list of models in a scroll area, with its scrollbar at the top" width="340">
+
+
+<div>
+<p><code>scroll_area&lt;R&gt;(&mut self, id_source: impl Hash, height: f32, f: impl FnOnce(&mut Ui) -> R) -> R</code></p>
+<p>A region as tall as you ask (<code>f32::INFINITY</code> fills the rest of its <code>Ui</code>) whose content scrolls with the wheel or by dragging its scrollbar. The wheel scrolls the innermost area under the pointer, so areas can sit inside one another. The offset is remembered under the id you give it.</p>
+</div>
+<h3><code>tabs</code></h3>
+
+
+<img src="/img/fabric-ui/tabs.webp" alt="Three tabs, Scene, Models and Sounds, with Models chosen and its text below" width="340">
+
+
+<div>
+<p><code>tabs(&mut self, selected: &mut usize, names: &[&str]) -> Response</code></p>
+<p>A row of tabs that sets <code>selected</code> to the index clicked. What each tab shows is up to you: draw it for the tab that's chosen.</p>
+</div>
+<h3><code>flow</code></h3>
+
+<img src="/img/fabric-ui/flow.webp" alt="Six panels of sliders, Sun, Sky, Fog, Water, Wind and Rain, flowing into three columns of about the same height" width="760">
+<div>
+<p><code>flow&lt;R&gt;(&amp;mut self, id_source: impl Hash, min_column: f32, f: impl FnOnce(&amp;mut Ui) -&gt; R) -&gt; R</code></p>
+<p>Puts the panels and groups placed in it into as many columns as fit, each at least <code>min_column</code> points wide, filling one column before the next so they keep their order, down then across, with the columns about as tall as each other. In a space narrower than two columns, they go one under another, so the same tool works in a narrow sidebar and across a wide window. Fabric Creator's tools are laid out this way.</p>
+</div>
+
+<h2>Changing what's placed</h2>
+<h3><code>add_enabled</code></h3>
+
+
+<img src="/img/fabric-ui/enabled.webp" alt="Editing allowed switched off, with the Volume slider and Apply button below it dimmed" width="340">
+
+
+<div>
+<p><code>add_enabled&lt;R&gt;(&mut self, enabled: bool, f: impl FnOnce(&mut Ui) -> R) -> R</code></p>
+<p>Everything inside is drawn dimmed and ignores the pointer while <code>enabled</code> is false.</p>
+</div>
+<h3><code>push_id</code></h3>
+
+
+<div>
+<p><code>push_id&lt;R&gt;(&amp;mut self, source: impl Hash, f: impl FnOnce(&amp;mut Ui) -&gt; R) -&gt; R</code></p>
+<p>Widgets are told apart from frame to frame by an id, made from their parent's id and their place among the widgets beside them. That works until rows are added, removed or reordered: then a widget's place, and so its id, belongs to another row, and what Fabric UI remembers for it (an open section, a field being edited, a scroll offset) goes to the wrong row. <code>push_id</code> with something that belongs to the row, such as its own id, keeps each row's widgets with that row however the list changes. <code>make_id</code> makes an id of your own the same way, for a widget you build yourself.</p>
+</div>
+
+<h3>More than one panel</h3>
+
+<p>A frame can hold as many <code>Ui</code>s as you have panels. Use <code>begin_frame</code>, then <code>ui</code> for each, then <code>end_frame</code> in place of <code>run</code>:</p>
+
+<p>ctx.begin_frame(input);
+let mut left = ctx.ui(left_rect, "tools");
+draw_tools(&amp;mut left, &amp;mut app);
+let mut right = ctx.ui(right_rect, "properties");
+draw_properties(&amp;mut right, &amp;mut app);
+let output = ctx.end_frame();</p>
+
+<p>To place a <code>Ui</code> anywhere inside another, <code>child_ui</code> and <code>child_ui_clipped</code> (whose drawing is cut to its rectangle) make one in a rectangle you choose, without reserving any space for it. <code>add_space</code> leaves a gap along the layout's direction.</p>
+
+
+<p>Continue to Theming</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<img src="/Logo.webp" alt="Wyrdloom Studios" width="160" height="160" />
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Fabric UI Layout</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Fabric UI guide</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-alert show variant="info">Example Account Panel</webui-alert>
+				</template>
+			</webui-myfi-info>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2026" company="Wyrdloom Studios">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="6f2954c2-620b-4769-af14-8de42724e02e"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Wyrdloom Studios</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Wyrdloom Studios</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<app-social-links class="mb-2"></app-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

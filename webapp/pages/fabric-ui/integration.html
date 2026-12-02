@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5621ECL1V"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-W5621ECL1V');
+		}
+	</script>
+	<title>Custom Widgets and Integration: Fabric UI guide</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.webp?v=2d17f27770" rel="icon" type="image/webp" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=502eea9954">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/pixelify-sans.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=71cfa07b25" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#4a2370" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Build your own Fabric UI widgets, and fit Fabric UI into an app: its input, the clipboard, the mouse cursor, rendering, textures, and a render thread.">
+
+	<meta property="og:image" content="https://www.wyrdloom.com/Logo.webp">
+	<meta property="og:title" content="Custom Widgets and Integration: Fabric UI guide">
+	<meta property="og:url" content="https://www.wyrdloom.com/fabric-ui/integration">
+	<meta property="og:description" content="Build your own Fabric UI widgets, and fit Fabric UI into an app: its input, the clipboard, the mouse cursor, rendering, textures, and a render thread.">
+	<link rel="canonical" href="https://www.wyrdloom.com/fabric-ui/integration" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/social-links.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="a2a0d3034f">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Your own widgets</h2>
+
+<p>A widget is a function that takes the <code>Ui</code>, reserves space, reads how the user is using it, and paints. The built-in widgets are made the same way, from the same methods, so yours fit in beside them: they follow the layout, the theme, and the rules for which widget has the pointer.</p>
+
+<div>
+</div>
+
+<ul>
+<li><strong><code>allocate_response(size, sense)</code></strong> reserves space at the cursor and returns a <code>Response</code> for it. <code>Sense</code> says what it reacts to: <code>HOVER</code>, <code>CLICK</code>, <code>DRAG</code>, or <code>FOCUS</code> (takes the keyboard when clicked). <code>allocate</code> reserves space with no response, and <code>interact(rect, id, sense)</code> gives a response for any rectangle, with an id from <code>next_id</code> or <code>make_id</code>.</li>
+<li><strong>Reading input:</strong> <code>pointer()</code> is where the pointer is, and <code>primary_down()</code> whether the button is held. <code>ui.ctx().input()</code> has the whole frame's input: both buttons, the wheel, the modifier keys, and the keys and text typed.</li>
+<li><strong>Painting:</strong> <code>paint_rect</code> (filled, with rounded corners), <code>paint_stroke</code> (an outline), <code>paint_corners</code> (any four-cornered shape), <code>paint_triangle</code>, <code>paint_arrow</code>, <code>paint_image</code> and <code>paint_image_uv</code> (a texture, or part of one), and <code>layout_text</code> with <code>paint_galley</code> for text. <code>paint_rect_on_top</code> and <code>paint_text_on_top</code> draw above everything else, for something being dragged.</li>
+<li><strong>The pointer's look:</strong> <code>set_cursor_icon</code> asks for a hand, a text caret, a resize arrow or a grab hand while the pointer is over your widget. The app shows it (see below).</li>
+</ul>
+
+<h2>Input</h2>
+
+<p>Each frame starts from a <code>UiInput</code>. With winit, <code>WinitInput</code> fills it: pass it every window event with <code>on_event</code>, and call <code>take</code> once per frame. Without winit, fill one yourself:</p>
+<table><thead><tr><th style="text-align: left">Field</th><th style="text-align: left">What it holds</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>pointer</code></td><td style="text-align: left">where the pointer is, in points, or <code>None</code> when it's outside the window</td></tr>
+<tr><td style="text-align: left"><code>primary</code>, <code>secondary</code></td><td style="text-align: left">each button: <code>down</code>, and whether it was <code>pressed</code> or <code>released</code> this frame</td></tr>
+<tr><td style="text-align: left"><code>wheel</code></td><td style="text-align: left">how far the wheel moved this frame, in points</td></tr>
+<tr><td style="text-align: left"><code>modifiers</code></td><td style="text-align: left"><code>shift</code>, <code>command</code> (Ctrl, or Cmd on macOS), and <code>alt</code></td></tr>
+<tr><td style="text-align: left"><code>events</code></td><td style="text-align: left">keys pressed (<code>Key</code>), text typed (<code>Text</code>), and text pasted (<code>Paste</code>)</td></tr>
+<tr><td style="text-align: left"><code>time</code></td><td style="text-align: left">seconds since any fixed moment, for double clicks, tooltips and the caret</td></tr>
+</tbody></table>
+<p><code>end_frame</code> on a <code>UiInput</code> clears what belongs to one frame (pressed and released, the wheel, the events) and keeps what's held, ready for the next. If your UI isn't at the window's top left corner, set <code>WinitInput::origin</code> to where it is, so pointer positions are measured from there.</p>
+
+<h2>What the frame tells your app</h2>
+
+<p>Besides what to draw, each <code>FrameOutput</code> tells the app:</p>
+<ul>
+<li><strong><code>wants_pointer</code>:</strong> a widget is under the pointer or being dragged, so the app shouldn't also use the mouse, such as to turn a 3D view behind the panel.</li>
+<li><strong><code>wants_keyboard</code>:</strong> a text field has the keyboard, so the app's own shortcuts should wait.</li>
+<li><strong><code>cursor</code>:</strong> the mouse cursor to show, a <code>CursorIcon</code>.</li>
+<li><strong><code>copied_text</code>:</strong> text the user copied or cut this frame, for the app to put on the clipboard.</li>
+<li><strong><code>needs_repaint</code>:</strong> something is moving, so draw another frame soon.</li>
+</ul>
+<p>Fabric UI doesn't reach the system clipboard itself, so it works with whichever clipboard library your app uses. Copying comes out in <code>copied_text</code>. For pasting, when the app sees Ctrl+V (Cmd+V on macOS), it reads the clipboard and passes the text in:</p>
+
+<p>// After each frame
+if let Some(text) = output.copied_text.take() {
+clipboard.set_text(text);
+}</p>
+<p>// On Ctrl+V or Cmd+V
+if let Some(text) = clipboard.get_text() {
+input.paste(text);
+}</p>
+
+
+<h2>Rendering</h2>
+
+<p><code>UiRenderer::new(&amp;device, format)</code> makes a renderer for targets of one texture format. Each frame:</p>
+<ol>
+<li><code>prepare</code> uploads the frame: its shapes, any new glyphs from the fonts, and the target's size in pixels with the pixels per point.</li>
+<li><code>paint</code> draws it into a render pass you've begun. Draw your scene first in the same pass, or clear it, and the UI goes over it.</li>
+</ol>
+<p>The whole UI is drawn in one pass, a few draw calls (one for each change of clipping rectangle or texture), with no depth buffer and one sample per pixel.</p>
+<p><strong>Textures:</strong> <code>register_texture(&amp;device, &amp;view)</code> makes any texture view drawable with <code>ui.image</code> or <code>paint_image</code>, and returns its <code>TextureId</code>. After a resize, <code>update_texture</code> points the id at the new view, and <code>free_texture</code> lets it go. A 3D view drawn into a texture can be shown in a panel this way.</p>
+<p><strong>A render thread:</strong> when the UI runs on one thread and drawing on another, take the glyph atlas's changes on the UI thread with <code>ctx.fonts.atlas_mut().take_update()</code>, send them with the frame, and call <code>prepare_with_updates</code> on the render thread in place of <code>prepare</code>.</p>
+
+
+<p>Back to the Fabric UI overview</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<img src="/Logo.webp" alt="Wyrdloom Studios" width="160" height="160" />
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Custom Widgets and Integration</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Fabric UI guide</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-alert show variant="info">Example Account Panel</webui-alert>
+				</template>
+			</webui-myfi-info>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2026" company="Wyrdloom Studios">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="6f2954c2-620b-4769-af14-8de42724e02e"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Wyrdloom Studios</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Wyrdloom Studios</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<app-social-links class="mb-2"></app-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

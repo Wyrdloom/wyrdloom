@@ -1,0 +1,13 @@
+let theme = &mut ctx.theme;
+theme.panel_bg = Color::rgb(0.006, 0.005, 0.012);
+theme.group_bg = Color::rgb(0.026, 0.017, 0.062);
+theme.header_bg = Color::rgb(0.07, 0.017, 0.16);
+theme.text = Color::rgb(0.95, 0.92, 0.85);
+theme.accent = Color::rgb(0.76, 0.57, 0.20);
+theme.field_bg = Color::rgb(0.003, 0.002, 0.006);
+theme.field_border_focused = theme.accent;
+theme.selection = theme.accent.alpha(0.4);
+theme.button = ButtonStyle::from_color(Color::rgb(0.024, 0.17, 0.04), Color::WHITE);
+theme.button_on = ButtonStyle::from_color(Color::rgb(0.21, 0.03, 0.26), Color::WHITE);
+theme.radius = 0.0;
+theme.row_height = 26.0;

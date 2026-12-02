@@ -13,5 +13,41 @@
         "name": "Engine",
         "icon": "circle_cube|theme:secondary|backing|inverted",
         "url": "/fabric"
+    },
+    {
+        "name": "Fabric UI",
+        "icon": "circle_sliders|theme:tertiary|backing|inverted",
+        "children": [
+            {
+                "name": "Overview",
+                "icon": "window",
+                "url": "/fabric-ui"
+            },
+            {
+                "name": "Getting Started",
+                "icon": "rocket",
+                "url": "/fabric-ui/getting-started"
+            },
+            {
+                "name": "Widgets",
+                "icon": "toggle-on",
+                "url": "/fabric-ui/widgets"
+            },
+            {
+                "name": "Layout",
+                "icon": "table-columns",
+                "url": "/fabric-ui/layout"
+            },
+            {
+                "name": "Theming",
+                "icon": "palette",
+                "url": "/fabric-ui/theming"
+            },
+            {
+                "name": "Custom Widgets",
+                "icon": "wrench",
+                "url": "/fabric-ui/integration"
+            }
+        ]
     }
 ]

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5621ECL1V"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-W5621ECL1V');
+		}
+	</script>
+	<title>Fabric UI Theming: Fabric UI guide</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.webp?v=2d17f27770" rel="icon" type="image/webp" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=502eea9954">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/pixelify-sans.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=71cfa07b25" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#4a2370" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Change Fabric UI's colors, button styles, sizes, spacing, fonts, and scale, with the default theme and a custom one side by side.">
+
+	<meta property="og:image" content="https://www.wyrdloom.com/Logo.webp">
+	<meta property="og:title" content="Fabric UI Theming: Fabric UI guide">
+	<meta property="og:url" content="https://www.wyrdloom.com/fabric-ui/theming">
+	<meta property="og:description" content="Change Fabric UI's colors, button styles, sizes, spacing, fonts, and scale, with the default theme and a custom one side by side.">
+	<link rel="canonical" href="https://www.wyrdloom.com/fabric-ui/theming" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/social-links.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="4bba99d33f">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<p>Every color, size and space a widget uses comes from the <code>Theme</code> in the <code>Context</code>, <code>ctx.theme</code>. Change it once at startup for your app's look, or at any time between frames: widgets read it as they're drawn.</p>
+
+<h2>The default theme and a custom one</h2>
+
+
+<img src="/img/fabric-ui/theme-default.webp" alt="A Brush panel in the default dark theme: blue accents, gray buttons, rounded corners" width="340">
+<img src="/img/fabric-ui/theme-custom.webp" alt="The same Brush panel in a custom theme: a violet-black background, a purple header, green buttons, purple selections, a gold slider, and square corners" width="340">
+
+<p>The same panel in the default theme (<code>Theme::dark()</code>, close to Fabric Creator's own look) and in a theme made from our studio's colors, with these changes:</p>
+<p>Colors are linear RGBA, each part from 0 to 1, which is why the dark colors above are such small numbers: <code>Color::rgb</code>, <code>Color::rgba</code>, <code>alpha</code> for the same color at another opacity, and <code>lerp</code> to mix two. <code>ButtonStyle::from_color</code> makes a button's look in each state (idle, hovered, pressed and disabled) from one color and its text color.</p>
+
+<h2>What the theme sets</h2>
+
+<table><thead><tr><th style="text-align: left">Field</th><th style="text-align: left">What it colors or sizes</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>panel_bg</code></td><td style="text-align: left">the background you paint behind a UI (<code>ui.paint_rect(rect, ui.theme().panel_bg, 0.0)</code>, as the examples do)</td></tr>
+<tr><td style="text-align: left"><code>group_bg</code>, <code>header_bg</code></td><td style="text-align: left">groups and panels, and panels' title bars and section headers</td></tr>
+<tr><td style="text-align: left"><code>text</code>, <code>weak_text</code>, <code>strong_text</code></td><td style="text-align: left">text, dimmer text, and brighter text</td></tr>
+<tr><td style="text-align: left"><code>accent</code></td><td style="text-align: left">slider fills, checked boxes, and other highlights</td></tr>
+<tr><td style="text-align: left"><code>separator</code></td><td style="text-align: left">lines and outlines</td></tr>
+<tr><td style="text-align: left"><code>field_bg</code>, <code>field_bg_hovered</code>, <code>field_border_focused</code></td><td style="text-align: left">text and value fields</td></tr>
+<tr><td style="text-align: left"><code>selection</code></td><td style="text-align: left">selected text</td></tr>
+<tr><td style="text-align: left"><code>scrollbar</code>, <code>scrollbar_hovered</code></td><td style="text-align: left">scrollbars</td></tr>
+<tr><td style="text-align: left"><code>tooltip_bg</code>, <code>popup_bg</code></td><td style="text-align: left">tooltips, and dropdowns and the color picker</td></tr>
+<tr><td style="text-align: left"><code>button</code>, <code>button_on</code>, <code>danger</code></td><td style="text-align: left"><code>ButtonStyle</code>s for buttons, buttons that are switched on (tabs, segments, toggles), and red ones</td></tr>
+<tr><td style="text-align: left"><code>text_size</code>, <code>small_text_size</code>, <code>heading_size</code></td><td style="text-align: left">text sizes, in points</td></tr>
+<tr><td style="text-align: left"><code>radius</code></td><td style="text-align: left">how round corners are (0 for square)</td></tr>
+<tr><td style="text-align: left"><code>item_spacing</code></td><td style="text-align: left">the space between widgets, across and down</td></tr>
+<tr><td style="text-align: left"><code>button_padding</code>, <code>group_padding</code></td><td style="text-align: left">the space inside buttons and fields, and inside groups and panels</td></tr>
+<tr><td style="text-align: left"><code>row_height</code></td><td style="text-align: left">how tall buttons, fields and sliders are</td></tr>
+<tr><td style="text-align: left"><code>indent</code></td><td style="text-align: left">how far <code>indent</code> and tree rows move in</td></tr>
+<tr><td style="text-align: left"><code>scrollbar_width</code></td><td style="text-align: left">how wide scrollbars are</td></tr>
+<tr><td style="text-align: left"><code>tooltip_delay</code></td><td style="text-align: left">seconds the pointer rests on a widget before its tooltip shows</td></tr>
+</tbody></table>
+
+<h2>Fonts</h2>
+
+<p>Fabric UI draws text from real fonts through a glyph atlas, which it fills as characters are first used and uploads when it changes. Noto Sans is built in as <code>FontId::DEFAULT</code>, and widgets draw their text in it. Add your own TTF or OTF fonts to draw text of your own in them:</p>
+
+<p>let title_font = ctx.fonts.add_font(include_bytes!("fonts/Title.ttf"))?;</p>
+<p>// Later, in a frame:
+let galley = ui.layout_text_in("Faryn", title_font, 32.0, None);
+let at = ui.allocate(galley.size).min;
+ui.paint_galley(at, &amp;galley, ui.theme().strong_text);</p>
+
+<p>A <code>Galley</code> is laid-out text: its <code>size</code>, its rows, and where each character is. <code>layout_text</code> does the same in the default font, and wraps at the width you give it.</p>
+
+<h2>Scale</h2>
+
+<p>Sizes in the theme, like everything else in Fabric UI, are in points. <code>ctx.set_pixels_per_point</code> sets how many screen pixels make a point (the window's scale factor), so a UI is the same size on every screen, and its text is drawn again at the new size whenever the scale changes, so it stays sharp. The pictures on these pages are drawn at two pixels per point.</p>
+
+
+<p>Continue to Custom Widgets and Integration</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<img src="/Logo.webp" alt="Wyrdloom Studios" width="160" height="160" />
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Fabric UI Theming</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Fabric UI guide</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-alert show variant="info">Example Account Panel</webui-alert>
+				</template>
+			</webui-myfi-info>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2026" company="Wyrdloom Studios">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="6f2954c2-620b-4769-af14-8de42724e02e"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Wyrdloom Studios</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Wyrdloom Studios</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<app-social-links class="mb-2"></app-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

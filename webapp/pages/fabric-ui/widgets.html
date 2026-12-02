@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5621ECL1V"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-W5621ECL1V');
+		}
+	</script>
+	<title>Fabric UI Widgets: Fabric UI guide</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.webp?v=2d17f27770" rel="icon" type="image/webp" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=502eea9954">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/pixelify-sans.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=71cfa07b25" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#4a2370" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Every Fabric UI widget in its own section, with its code, a picture, and a video of it in use: text, buttons, choices, values, and text fields.">
+
+	<meta property="og:image" content="https://www.wyrdloom.com/Logo.webp">
+	<meta property="og:title" content="Fabric UI Widgets: Fabric UI guide">
+	<meta property="og:url" content="https://www.wyrdloom.com/fabric-ui/widgets">
+	<meta property="og:description" content="Every Fabric UI widget in its own section, with its code, a picture, and a video of it in use: text, buttons, choices, values, and text fields.">
+	<link rel="canonical" href="https://www.wyrdloom.com/fabric-ui/widgets" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/social-links.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="44b41434a7">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<p>Every widget is a method on <code>Ui</code>. It draws the widget where the layout puts it next, and returns a <code>Response</code> saying what the user did with it this frame. Widgets that edit a value take a <code>&amp;mut</code> to it and change it in place, so your state is always the one copy of the truth. In the examples, <code>app</code> is the app's own state.</p>
+
+<h2>Text</h2>
+<h3><code>label</code></h3>
+
+
+<img src="/img/fabric-ui/label.webp" alt="Two labels: Hello, Fabric UI and Saved 2 times" width="340">
+
+<div>
+<p><code>label(&mut self, text: &str) -> Response</code></p>
+<p>One line of text in the theme's text color and size. Format it first for values that change.</p>
+</div>
+
+<h3><code>heading</code></h3>
+
+
+<img src="/img/fabric-ui/heading.webp" alt="The heading Lighting above a label" width="340">
+
+<div>
+<p><code>heading(&mut self, text: &str) -> Response</code></p>
+<p>Larger, brighter text (the theme's <code>heading_size</code> and <code>strong_text</code>), to title a part of a panel.</p>
+</div>
+
+<h3><code>small</code></h3>
+
+
+<img src="/img/fabric-ui/small.webp" alt="A Volume slider with a small hint below it" width="340">
+
+<div>
+<p><code>small(&mut self, text: &str) -> Response</code></p>
+<p>Smaller, dimmer text (the theme's <code>small_text_size</code> and <code>weak_text</code>), for hints, units and captions.</p>
+</div>
+
+<h3><code>weak</code></h3>
+
+
+<img src="/img/fabric-ui/weak.webp" alt="The label Models, with dimmer text below saying the folder is empty" width="340">
+
+<div>
+<p><code>weak(&mut self, text: &str) -> Response</code></p>
+<p>Dimmer text at the normal size, for what matters less: an empty state, or a value that doesn't apply.</p>
+</div>
+
+<h3><code>colored_label</code></h3>
+
+
+<img src="/img/fabric-ui/colored-label.webp" alt="A gold label, Unsaved changes, and a red one, The file couldn't be read" width="340">
+
+<div>
+<p><code>colored_label(&mut self, color: Color, text: &str) -> Response</code></p>
+<p>Text in any color: a warning, an error, or a value's own color.</p>
+</div>
+
+<h3><code>wrapped_label</code></h3>
+
+
+<img src="/img/fabric-ui/wrapped-label.webp" alt="A long label wrapped onto three lines" width="300">
+
+<div>
+<p><code>wrapped_label(&mut self, text: &str) -> Response</code></p>
+<p>Text that wraps to the width it's given, onto as many lines as it needs. <code>label</code> keeps to one line.</p>
+</div>
+
+<h3><code>separator</code></h3>
+
+
+<img src="/img/fabric-ui/separator.webp" alt="A thin line between two labels" width="340">
+
+<div>
+<p><code>separator(&mut self)</code></p>
+<p>A thin line across the width, in the theme's <code>separator</code> color.</p>
+</div>
+
+<h2>Buttons</h2>
+<h3><code>button</code></h3>
+
+
+<img src="/img/fabric-ui/button.webp" alt="A Save button above the label Saved 0 times" width="340">
+
+
+<div>
+<p><code>button(&mut self, text: &str) -> Response</code></p>
+<p>A button sized to its text. <code>clicked()</code> is true on the frame the button is pressed and released on it, so act on it right there.</p>
+</div>
+<h3><code>small_button</code></h3>
+
+
+<img src="/img/fabric-ui/small-button.webp" alt="The label Layer 1 with a small Rename button beside it" width="340">
+
+
+<div>
+<p><code>small_button(&mut self, text: &str) -> Response</code></p>
+<p>A button with smaller text and padding, for actions beside the thing they act on: in a list row, next to a label.</p>
+</div>
+<h3><code>button_with</code></h3>
+
+
+<img src="/img/fabric-ui/button-with.webp" alt="Normal, Switched on and red Delete buttons, and a gold button as wide as the row" width="340">
+
+<div>
+<p><code>button_with(&mut self, text: &str, style: &ButtonStyle, width: Option&lt;f32&gt;) -> Response</code></p>
+<p>A button in any <code>ButtonStyle</code>: the theme's <code>button</code>, <code>button_on</code> and <code>danger</code>, or your own from <code>ButtonStyle::from_color</code>. Its width is <code>None</code> (as wide as its text), a number of points, or <code>f32::INFINITY</code> (the rest of the row).</p>
+</div>
+
+<h3><code>selectable</code></h3>
+
+
+<img src="/img/fabric-ui/selectable.webp" alt="Move, Rotate and Scale buttons with Move selected" width="340">
+
+
+<div>
+<p><code>selectable(&mut self, selected: bool, text: &str) -> Response</code></p>
+<p>A button drawn switched on or off, for a choice you keep yourself: tools, filters, list rows. Clicking it doesn't change anything by itself: act on <code>clicked()</code>.</p>
+</div>
+<h2>Choices</h2>
+<h3><code>checkbox</code></h3>
+
+
+<img src="/img/fabric-ui/checkbox.webp" alt="Snap to grid checked, with a line saying models land on the grid" width="340">
+
+
+<div>
+<p><code>checkbox(&mut self, value: &mut bool, text: &str) -> Response</code></p>
+<p>A box with a label that flips a <code>bool</code> when either is clicked. <code>changed()</code> is true on the frame it flips.</p>
+</div>
+<h3><code>toggle</code></h3>
+
+
+<img src="/img/fabric-ui/toggle.webp" alt="The Shadows switch off, with a line saying shadows are off" width="340">
+
+
+<div>
+<p><code>toggle(&mut self, value: &mut bool, text: &str) -> Response</code></p>
+<p>An on and off switch with a label: a <code>checkbox</code> that looks like a setting being switched rather than an item being ticked.</p>
+</div>
+<h3><code>radio</code></h3>
+
+
+<img src="/img/fabric-ui/radio.webp" alt="Three radio buttons, Low, Medium and High, with Medium chosen" width="340">
+
+<div>
+<p><code>radio(&mut self, selected: bool, text: &str) -> Response</code></p>
+<p>A radio button drawn as chosen or not. It changes nothing by itself: act on <code>clicked()</code>, as here, when the choice isn't a simple value. Otherwise use <code>radio_value</code>.</p>
+</div>
+
+<h3><code>radio_value</code></h3>
+
+
+<img src="/img/fabric-ui/radio-value.webp" alt="Low, Medium and High radio buttons in a row, with Medium chosen" width="340">
+
+
+<div>
+<p><code>radio_value&lt;T: PartialEq + Clone&gt;(&mut self, current: &mut T, value: T, text: &str) -> Response</code></p>
+<p>A radio button that sets <code>current</code> to its <code>value</code> when clicked, and is drawn as chosen while they're equal. Any type that can be compared and cloned works: an index, an enum, a string.</p>
+</div>
+<h3><code>segmented</code></h3>
+
+
+<img src="/img/fabric-ui/segmented.webp" alt="Move, Rotate and Scale as joined buttons, with Move chosen" width="340">
+
+
+<div>
+<p><code>segmented(&mut self, selected: &mut usize, options: &[&str]) -> Response</code></p>
+<p>One of a few options as a row of joined buttons. It sets <code>selected</code> to the index clicked.</p>
+</div>
+<h2>Values</h2>
+<h3><code>slider</code></h3>
+
+
+<img src="/img/fabric-ui/slider.webp" alt="Volume and Strength sliders, filled to their values" width="380">
+
+
+<div>
+<p><code>slider(&mut self, value: &mut f32, range: RangeInclusive&lt;f32&gt;, text: &str) -> Response</code></p>
+<p>A value within a range, set by clicking or dragging along it. Drag with the right button for fine adjustment, and hold Shift for finer still. The button at its right end types in an exact value. Its label takes the left of the row: the labels in a panel all take the room the longest needs, between 40% and 60% of the row, so the fields line up.</p>
+</div>
+<h3><code>drag_value</code></h3>
+
+
+<img src="/img/fabric-ui/drag-value.webp" alt="A Speed value with a range, filled part way, and an Angle value without one" width="380">
+
+
+<div>
+<p><code>drag_value(&mut self, value: &mut f32, speed: f32, range: Option&lt;RangeInclusive&lt;f32&gt;&gt;, text: &str) -> Response</code></p>
+<p>A value changed by dragging left and right, by <code>speed</code> per point. Shift moves it 10 times faster and Ctrl 10 times slower, and the right button 10 times slower again. It lands on multiples of the step it's dragged in. With a range it stays within it and shows how far along it is; without one it can go anywhere. The button at its right end types in an exact value.</p>
+</div>
+<h3><code>combo</code></h3>
+
+
+<img src="/img/fabric-ui/combo.webp" alt="A Quality dropdown showing Medium" width="380">
+
+
+<div>
+<p><code>combo(&mut self, text: &str, selected: &mut usize, options: &[&str]) -> Response</code></p>
+<p>A dropdown that sets <code>selected</code> to the index of the option picked. Its list opens above everything else, isn't cut off by the panel it's in, and closes on a pick or a click anywhere else.</p>
+</div>
+<h3><code>color_edit</code></h3>
+
+
+<img src="/img/fabric-ui/color-edit.webp" alt="A Tint row with a blue color swatch" width="380">
+
+
+<div>
+<p><code>color_edit(&mut self, rgba: &mut [f32; 4], text: &str) -> Response</code></p>
+<p>A swatch for an RGBA color (each part 0 to 1). Clicking it opens a picker: a square for saturation and brightness, a hue bar, and an alpha value. Like a dropdown, it opens above everything and closes on a click elsewhere.</p>
+</div>
+<h2>Text fields</h2>
+<h3><code>text_edit</code></h3>
+
+
+<img src="/img/fabric-ui/text-edit.webp" alt="A Name field holding Faryn, an empty Search field showing its hint, and a count of names entered" width="340">
+
+
+<div>
+<p><code>text_edit(&mut self, text: &mut String, hint: &str) -> Response</code></p>
+<p>A one-line field editing a <code>String</code>, showing its hint while it's empty. It handles the caret, selecting by dragging or with Shift and the arrow keys, Home and End, select all, copy, cut and paste. <code>changed()</code> reports each edit, and <code>lost_focus</code> is set when editing finishes: Enter, Escape, Tab, or a click elsewhere. Copying and pasting go through your app's clipboard (see <a href="/fabric-ui/integration">Custom Widgets and Integration</a>).</p>
+</div>
+<h3><code>text_edit_multiline</code></h3>
+
+
+<img src="/img/fabric-ui/text-edit-multiline.webp" alt="A Notes field three lines tall holding a sentence wrapped onto two lines" width="340">
+
+
+<div>
+<p><code>text_edit_multiline(&mut self, text: &mut String, hint: &str, rows: usize) -> Response</code></p>
+<p>A field <code>rows</code> lines tall that wraps its text, and takes Enter as a new line rather than the end of editing.</p>
+</div>
+<h2>Tooltips and images</h2>
+<h3><code>tooltip</code></h3>
+
+
+<img src="/img/fabric-ui/tooltip.webp" alt="The pointer resting on a Hover me button, with its tooltip below it" width="460">
+
+
+<div>
+<p><code>tooltip(&mut self, response: &Response, text: &str)</code></p>
+<p>Text that shows near the pointer once it has rested on a widget for the theme's <code>tooltip_delay</code> (half a second by default). Pass it the widget's response. Long text wraps.</p>
+</div>
+<h3><code>image</code></h3>
+
+
+<img src="/img/fabric-ui/image.webp" alt="A small texture of colored squares beside the text Any wgpu texture" width="340">
+
+<div>
+<p><code>image(&mut self, texture: TextureId, size: Vec2) -> Response</code></p>
+<p>A wgpu texture at the size you give in points. Register the texture with the renderer first: see <a href="/fabric-ui/integration">Custom Widgets and Integration</a>.</p>
+</div>
+
+<h2>What a widget tells you</h2>
+
+<p>Every widget returns a <code>Response</code>. These are the parts most apps use:</p>
+<table><thead><tr><th style="text-align: left">Part</th><th style="text-align: left">True when</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>clicked()</code></td><td style="text-align: left">the primary button went down and up on it this frame</td></tr>
+<tr><td style="text-align: left"><code>changed()</code></td><td style="text-align: left">its value changed this frame</td></tr>
+<tr><td style="text-align: left"><code>hovered()</code></td><td style="text-align: left">the pointer is over it</td></tr>
+<tr><td style="text-align: left"><code>double_clicked</code>, <code>secondary_clicked</code></td><td style="text-align: left">it was double clicked, or clicked with the right button</td></tr>
+<tr><td style="text-align: left"><code>is_pointer_down</code></td><td style="text-align: left">it's held down (being dragged)</td></tr>
+<tr><td style="text-align: left"><code>drag_delta</code></td><td style="text-align: left">how far the pointer moved while held, this frame</td></tr>
+<tr><td style="text-align: left"><code>has_focus</code>, <code>lost_focus</code></td><td style="text-align: left">it has the keyboard, or editing in it just finished</td></tr>
+<tr><td style="text-align: left"><code>rect</code></td><td style="text-align: left">where it was drawn, in points</td></tr>
+</tbody></table>
+<p><code>union</code> joins two responses into one, for a widget made of several, such as a label and its field. The containers (<code>group</code>, <code>panel</code>, <code>frame</code>, <code>collapsing</code>, <code>tree_node</code>, <code>tabs</code>, <code>scroll_area</code>) each have their own section on the <a href="/fabric-ui/layout">Layout</a> page.</p>
+
+
+<p>Continue to Layout</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<img src="/Logo.webp" alt="Wyrdloom Studios" width="160" height="160" />
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Fabric UI Widgets</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Fabric UI guide</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-alert show variant="info">Example Account Panel</webui-alert>
+				</template>
+			</webui-myfi-info>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2026" company="Wyrdloom Studios">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="6f2954c2-620b-4769-af14-8de42724e02e"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Wyrdloom Studios</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Wyrdloom Studios</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<app-social-links class="mb-2"></app-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>
