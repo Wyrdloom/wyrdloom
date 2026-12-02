@@ -4,17 +4,17 @@
 
 <webui-page-segment elevation="10">
 
-Fabric UI isn't on crates.io, so depend on it by its git address. The example below also uses wgpu, winit and pollster directly:
+Add Fabric UI from crates.io. The example below also uses wgpu, winit and pollster directly:
 
 <webui-code lang="toml" label="Cargo.toml">
 [dependencies]
-fabric_ui = { git = "https://github.com/Wyrdloom/FabricUI" }
+fabric_ui = "0.1"
 wgpu = "29.0"
 winit = "0.30"
 pollster = "0.4"
 </webui-code>
 
-Your project gets the version on its `main` branch when its lockfile is made, and keeps it until you update it:
+Your project gets the newest published version when its lockfile is made, and keeps it until you update it:
 
 <webui-code lang="text" label="Terminal">
 cargo update -p fabric_ui

@@ -1,6 +1,6 @@
 # Wyrdloom Studios
 
-[Version: 0.1.43](https://github.com/Wyrdloom/wyrdloom)
+[Version: 0.1.44](https://github.com/Wyrdloom/wyrdloom)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 

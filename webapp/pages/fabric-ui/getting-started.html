@@ -82,7 +82,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="0216775cbd">
+	<meta name="webui-prerender" content="f152a22ddd">
 </head>
 
 <body>
@@ -91,15 +91,15 @@
 		<div data-prerendered>
 <h2>Add it to your project</h2>
 
-<p>Fabric UI isn't on crates.io, so depend on it by its git address. The example below also uses wgpu, winit and pollster directly:</p>
+<p>Add Fabric UI from crates.io. The example below also uses wgpu, winit and pollster directly:</p>
 
 <p>[dependencies]
-fabric_ui = { git = "https://github.com/Wyrdloom/FabricUI" }
+fabric_ui = "0.1"
 wgpu = "29.0"
 winit = "0.30"
 pollster = "0.4"</p>
 
-<p>Your project gets the version on its <code>main</code> branch when its lockfile is made, and keeps it until you update it:</p>
+<p>Your project gets the newest published version when its lockfile is made, and keeps it until you update it:</p>
 
 <p>cargo update -p fabric_ui</p>
 
