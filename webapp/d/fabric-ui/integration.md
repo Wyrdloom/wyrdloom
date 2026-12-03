@@ -50,7 +50,7 @@ Besides what to draw, each `FrameOutput` tells the app:
 - **`wants_keyboard`:** a text field has the keyboard, so the app's own shortcuts should wait.
 - **`cursor`:** the mouse cursor to show, a `CursorIcon`.
 - **`copied_text`:** text the user copied or cut this frame, for the app to put on the clipboard.
-- **`needs_repaint`:** something is moving, so draw another frame soon.
+- **`needs_repaint`:** something is moving, so draw another frame soon. Draw another too while your input adapter's `has_events()` says input waits for a frame of its own, or it waits until the next event.
 
 Fabric UI doesn't reach the system clipboard itself, so it works with whichever clipboard library your app uses. Copying comes out in `copied_text`. For pasting, when the app sees Ctrl+V (Cmd+V on macOS), it reads the clipboard and passes the text in:
 

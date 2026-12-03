@@ -83,7 +83,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="1f9eed58f9">
+	<meta name="webui-prerender" content="7f17650690">
 </head>
 
 <body>
@@ -125,7 +125,7 @@
 <li><strong><code>wants_keyboard</code>:</strong> a text field has the keyboard, so the app's own shortcuts should wait.</li>
 <li><strong><code>cursor</code>:</strong> the mouse cursor to show, a <code>CursorIcon</code>.</li>
 <li><strong><code>copied_text</code>:</strong> text the user copied or cut this frame, for the app to put on the clipboard.</li>
-<li><strong><code>needs_repaint</code>:</strong> something is moving, so draw another frame soon.</li>
+<li><strong><code>needs_repaint</code>:</strong> something is moving, so draw another frame soon. Draw another too while your input adapter's <code>has_events()</code> says input waits for a frame of its own, or it waits until the next event.</li>
 </ul>
 <p>Fabric UI doesn't reach the system clipboard itself, so it works with whichever clipboard library your app uses. Copying comes out in <code>copied_text</code>. For pasting, when the app sees Ctrl+V (Cmd+V on macOS), it reads the clipboard and passes the text in:</p>
 

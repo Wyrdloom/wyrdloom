@@ -91,8 +91,9 @@ impl App {
         }
         gpu.queue.submit([encoder.finish()]);
         frame.present();
-        // A caret blinking or a tooltip waiting: draw again soon
-        if out.needs_repaint {
+        // A caret blinking or a tooltip waiting, or input waiting for a frame of its own (a key
+        // after Tab, or pressed with other modifiers): draw again soon
+        if out.needs_repaint || self.input.has_events() {
             gpu.window.request_redraw();
         }
     }

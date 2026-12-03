@@ -83,7 +83,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="713317d509">
+	<meta name="webui-prerender" content="24d7e6e527">
 </head>
 
 <body>
@@ -124,7 +124,7 @@ cargo run --example demo</p>
 <li><strong>Input in.</strong> winit's events go to <code>WinitInput::on_event</code> as they arrive. It returns <code>true</code> when the UI may need drawing again, so the app asks for a redraw only then. When it draws, <code>take</code> hands over everything since the last frame as one <code>UiInput</code>, stamped with the time in seconds (used for double clicks, tooltips and the text caret).</li>
 <li><strong>The UI described.</strong> <code>Context::run</code> starts the frame, gives your closure a <code>Ui</code> filling the rectangle you pass it, and ends the frame. Inside, each widget call draws the widget and returns what the user did with it this frame. For more than one panel, call <code>begin_frame</code>, then <code>ui</code> once per panel, then <code>end_frame</code>, which is what <code>run</code> does for one.</li>
 <li><strong>Drawing out.</strong> The frame comes back as a <code>FrameOutput</code>: the shapes to draw, plus what the app should know. <code>UiRenderer::prepare</code> uploads it (and any new glyphs), and <code>paint</code> draws it into a render pass, so the UI can go into a window, on top of a 3D view, or into any texture.</li>
-<li><strong>Again, when needed.</strong> <code>needs_repaint</code> is set while something is moving, such as a blinking caret or a tooltip about to show, so the app draws again soon. Otherwise nothing has to be drawn until the next event.</li>
+<li><strong>Again, when needed.</strong> <code>needs_repaint</code> is set while something is moving, such as a blinking caret or a tooltip about to show, so the app draws again soon. So is <code>WinitInput::has_events</code>, while input waits for a frame of its own (each key gets one, and what comes after a Tab waits for the frame that moves focus). Otherwise nothing has to be drawn until the next event.</li>
 </ol>
 <p>Positions and sizes are in points, not pixels. <code>set_pixels_per_point</code> on the <code>Context</code> (and <code>pixels_per_point</code> on the <code>WinitInput</code>) is the window's scale factor, so the same UI is the same size and stays sharp on every screen.</p>
 
