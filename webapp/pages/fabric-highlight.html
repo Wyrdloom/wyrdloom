@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5621ECL1V"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-W5621ECL1V');
+		}
+	</script>
+	<title>Fabric Highlight: Syntax highlighting made in-house</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.webp?v=2d17f27770" rel="icon" type="image/webp" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=502eea9954">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/pixelify-sans.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=71cfa07b25" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#4a2370" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Fabric Highlight is our Rust syntax highlighter: Sublime Text syntax definitions run by its own engine, regular expressions, and YAML reader.">
+
+	<meta property="og:image" content="https://www.wyrdloom.com/Logo.webp">
+	<meta property="og:title" content="Fabric Highlight: Syntax highlighting made in-house">
+	<meta property="og:url" content="https://www.wyrdloom.com/fabric-highlight">
+	<meta property="og:description" content="Fabric Highlight is our Rust syntax highlighter: Sublime Text syntax definitions run by its own engine, regular expressions, and YAML reader.">
+	<link rel="canonical" href="https://www.wyrdloom.com/fabric-highlight" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/social-links.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="8bef1018ab">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<p>Fabric Highlight highlights code for our apps, such as Task Proxy's editor and its pages' code blocks. It reads Sublime Text's syntax definitions (<code>.sublime-syntax</code>) and runs them with its own engine, the way Sublime Text 4 does, over its own regular expressions and its own YAML reader, with no outside crates.</p>
+<p>Fabric Highlight is new, and its crates aren't on crates.io yet, so their crates.io links below will work once they're published. Each crate has its own repository on GitHub, listed beside it. Licensed MIT OR Apache-2.0. The bundled syntaxes each keep their own licence.</p>
+
+<h2>The crates</h2>
+
+<table><thead><tr><th style="text-align: left">Crate</th><th style="text-align: left">What it does</th><th style="text-align: left">Source</th></tr></thead><tbody>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_highlight"><code>fabric_highlight</code></a></td><td style="text-align: left">Reads <code>.sublime-syntax</code> files (variables, <code>extends</code>, <code>version: 2</code>), links them into a set, and highlights line by line as Sublime Text 4 does: push, pop, set, embed and escape, prototypes, <code>clear_scopes</code>, and <code>branch_point</code> with <code>fail</code>, which can rewind up to 128 lines. A set saves to and loads from bytes. Its <code>classes</code> feature sorts scopes into <a href="/fabric-ui">Fabric UI</a>'s code colours.</td><td style="text-align: left"><a href="https://github.com/Wyrdloom/FabricHighlighter">FabricHighlighter</a></td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_syntaxes"><code>fabric_syntaxes</code></a></td><td style="text-align: left">The bundled syntaxes, compiled when it's built: bat's, each with its licence, plus our own PowerShell and Proxy Terminal syntaxes. Features pick the groups carried: <code>web</code>, <code>systems</code>, <code>scripting</code>, <code>data</code> and <code>markup</code>, or <code>all</code>, the default.</td><td style="text-align: left"><a href="https://github.com/Wyrdloom/FabricSyntax">FabricSyntax</a></td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_regex"><code>fabric_regex</code></a></td><td style="text-align: left">A backtracking regular expression engine reading .NET's or Oniguruma's syntax, with lookaround, possessive and lazy quantifiers, atomic groups, backreferences, Unicode classes, and a work budget per search.</td><td style="text-align: left"><a href="https://github.com/Wyrdloom/FabricRegex">FabricRegex</a></td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_yaml"><code>fabric_yaml</code></a></td><td style="text-align: left">A YAML 1.2 reader into values with their line numbers: every scalar style, flow and block collections, tags, and anchors and aliases with a limit on how far aliases expand.</td><td style="text-align: left"><a href="https://github.com/Wyrdloom/FabricYaml">FabricYaml</a></td></tr>
+</tbody></table>
+
+<h2>Using it</h2>
+
+<pre><code class="language-rust">use fabric_highlight::{Highlighter, classes::Classifier};
+
+let set = fabric_syntaxes::all();
+let syntax = set.find_by_extension("rs").unwrap_or(set.plain_text());
+let mut highlighter = Highlighter::new(syntax);
+let mut classes = Classifier::default();
+for line in text.lines() {
+    // This line comes last; before it come any earlier lines a `fail` redid, each replacing what it was.
+    for done in highlighter.line(&amp;format!("{line}\n"), set) {
+        let runs = classes.runs(line, &amp;done.stack, &amp;done.ops, set.scopes());
+    }
+}
+</code></pre>
+<p>A <code>Highlighter</code> keeps the scope stack between lines. Two highlighters at lines with the same stacks are equal, so an editor that keeps one every so many lines can stop highlighting again once an edit's effect has ended.</p>
+
+<h2>How it's tested</h2>
+
+<p>Every bundled syntax ships with Sublime's own <code>syntax_test_*</code> files, and each must pass: one that fails is treated as a bug in the engine and fixed, never skipped.</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<img src="/Logo.webp" alt="Wyrdloom Studios" width="160" height="160" />
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Fabric Highlight</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Syntax highlighting made in-house</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-alert show variant="info">Example Account Panel</webui-alert>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2026" company="Wyrdloom Studios">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="6f2954c2-620b-4769-af14-8de42724e02e"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Wyrdloom Studios</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Wyrdloom Studios</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<app-social-links class="mb-2"></app-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

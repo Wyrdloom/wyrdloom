@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5621ECL1V"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-W5621ECL1V');
+		}
+	</script>
+	<title>Fabric Recorder: Video recording for Fabric apps</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.webp?v=2d17f27770" rel="icon" type="image/webp" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=502eea9954">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/pixelify-sans.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=71cfa07b25" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#4a2370" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Fabric Recorder is our Rust video recording crate: frames encoded by the computer's own encoder or ffmpeg, paced, with a soundtrack and a poster.">
+
+	<meta property="og:image" content="https://www.wyrdloom.com/Logo.webp">
+	<meta property="og:title" content="Fabric Recorder: Video recording for Fabric apps">
+	<meta property="og:url" content="https://www.wyrdloom.com/fabric-recorder">
+	<meta property="og:description" content="Fabric Recorder is our Rust video recording crate: frames encoded by the computer's own encoder or ffmpeg, paced, with a soundtrack and a poster.">
+	<link rel="canonical" href="https://www.wyrdloom.com/fabric-recorder" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/social-links.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="ef3aec83a5">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<p>Fabric Recorder encodes recordings for our apps: Faryn's gameplay videos and Task Proxy's website loops. How frames are captured stays each app's own. Fabric Recorder takes them from there: it encodes them, keeps a live recording on a steady clock, adds a soundtrack, and writes a poster still.</p>
+<p>Source: <a href="https://github.com/Wyrdloom/FabricRecorder">github.com/Wyrdloom/FabricRecorder</a>. On crates.io: <a href="https://crates.io/crates/fabric_recorder"><code>fabric_recorder</code></a>. Licensed MIT OR Apache-2.0.</p>
+<pre><code class="language-toml">[dependencies]
+fabric_recorder = "0.1"
+</code></pre>
+
+<h2>Recording with the computer's own encoder</h2>
+
+<p><code>SystemEncoder</code> records with nothing installed on Windows and macOS (FFmpeg's libraries on Linux): NV12 frames are encoded as H.264 on the GPU where the system can, the soundtrack as AAC, and both are written to an MP4 with its index first, ready to stream. It uses <a href="/fabric-media">Fabric Media</a>'s <code>fabric_system_codecs</code> and <code>fabric_mp4</code>. Faryn records with it, so players need nothing extra.</p>
+<pre><code class="language-rust">use fabric_recorder::{Soundtrack, SystemEncoder, system_encoder_works};
+use std::path::Path;
+
+if system_encoder_works() {
+    let mut recording = SystemEncoder::start(Path::new("gameplay.mp4"), [2560, 1440], 60.0)?;
+    for frame in nv12_frames {
+        recording.write(&amp;frame)?;
+    }
+    recording.finish(Some(Soundtrack { samples: &amp;music, sample_rate: 48_000, channels: 2 }))?;
+}
+</code></pre>
+<p>NV12 frames are limited-range BT.709, 1.5 bytes a pixel, with even sides. Converting frames to NV12 on your own GPU leaves far less to copy than RGB.</p>
+
+<h2>Recording with ffmpeg</h2>
+
+<p><code>Encoder</code> pipes raw frames to an installed <code>ffmpeg</code>. A <code>Video</code> says the frames' size, their layout (<code>Pixels::Rgba</code>, <code>Bgra</code> or <code>Nv12</code>), the frame rate, and how they're encoded:</p>
+<table><thead><tr><th style="text-align: left"><code>Encode</code></th><th style="text-align: left">For</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>Live</code></td><td style="text-align: left">A recording kept as delivered video: H.264 on the GPU through VAAPI at 40 Mbit/s, or x264 at a steady quality.</td></tr>
+<tr><td style="text-align: left"><code>Lossless</code></td><td style="text-align: left">A master to edit later: x264's lossless RGB.</td></tr>
+<tr><td style="text-align: left"><code>Offline</code></td><td style="text-align: left">Every frame kept at a high quality, such as an offline render.</td></tr>
+<tr><td style="text-align: left"><code>Web { width, crf }</code></td><td style="text-align: left">A short loop for a website, scaled to a width.</td></tr>
+</tbody></table>
+<pre><code class="language-rust">use fabric_recorder::{Encode, Encoder, Pixels, Video};
+use std::path::Path;
+
+let video = Video { size: [1920, 1080], pixels: Pixels::Rgba, fps: 60.0, encode: Encode::Live };
+let mut encoder = Encoder::start(Path::new("clip.mp4"), video, true)?; // true: use the GPU where ffmpeg can
+for frame in rgba_frames {
+    encoder.write(&amp;frame)?;
+}
+let whole = encoder.finish();
+</code></pre>
+<p>Colours are converted to and labeled limited-range BT.709, which browsers show correctly. A recording that doesn't end whole leaves no file behind.</p>
+
+<h2>Pacing, soundtracks and posters</h2>
+
+<ul>
+<li><code>place_frame(at, written, fps)</code> places a live frame captured <code>at</code> seconds in on the video's clock, so uneven frame times neither skip nor double frames: it says to leave out a frame that came early, or how many times to repeat the one before after a slow stretch.</li>
+<li><code>mux_args</code> gives ffmpeg's arguments to put a soundtrack with a video: AAC, or FLAC for a lossless master.</li>
+<li><code>poster(frame, size, width, path)</code> writes an RGBA frame as a WebP still, a video's poster.</li>
+</ul>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<img src="/Logo.webp" alt="Wyrdloom Studios" width="160" height="160" />
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Fabric Recorder</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Video recording for Fabric apps</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-alert show variant="info">Example Account Panel</webui-alert>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2026" company="Wyrdloom Studios">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="6f2954c2-620b-4769-af14-8de42724e02e"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Wyrdloom Studios</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Wyrdloom Studios</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<app-social-links class="mb-2"></app-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

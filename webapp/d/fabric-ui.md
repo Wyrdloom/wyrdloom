@@ -2,7 +2,7 @@
 
 <webui-page-segment elevation="10">
 
-Fabric UI is the widget library we built for our own tools: an immediate-mode GUI for Rust desktop apps, drawn with [wgpu](https://wgpu.rs). Fabric Creator's tool panels are made with it, and Faryn draws its on-screen text with it. It started inside Fabric Engine, and it's now a library of its own that any Rust project can use. It needs nothing beyond `wgpu`, `fontdue` and `bytemuck`, plus `winit` if you want its window input adapter.
+Fabric UI is the widget library we built for our own tools: an immediate-mode GUI for Rust desktop apps, drawn with [wgpu](https://wgpu.rs). Fabric Creator's tool panels are made with it, and Faryn draws its on-screen text with it. It started inside Fabric Engine, and it's now a library of its own that any Rust project can use. Its only outside dependencies are `wgpu` and `bytemuck`, plus `winit` for its window input adapter: its fonts, text shaping and image decoders are crates of our own (listed under Crates and features below).
 
 Every picture and video in these guides is drawn by Fabric UI itself, and the code beside each one is the code that drew it.
 
@@ -47,6 +47,42 @@ Immediate mode means there's no tree of widget objects to build and keep in step
 5. [Custom Widgets and Integration](/fabric-ui/integration): your own widgets, input, clipboard, rendering, and textures.
 
 Its source is on GitHub at [github.com/Wyrdloom/FabricUI](https://github.com/Wyrdloom/FabricUI).
+
+</webui-page-segment>
+
+## Crates and features
+
+<webui-page-segment elevation="10">
+
+Add [`fabric_ui`](https://crates.io/crates/fabric_ui) from crates.io. By default it draws Latin, Greek and Cyrillic text with the fonts it's given, and fills its input from winit. Turn on only what your app needs:
+
+| Feature | Adds |
+|:---|:---|
+| `winit` (default) | Fabric UI's input filled from winit window events. |
+| `bidi` | Right-to-left and mixed text, such as Hebrew and Arabic, in visual order. |
+| `arabic` | Arabic letters in their joined forms. |
+| `color-emoji` | Emoji in colour. |
+| `system-fonts` | The system's fonts fill in characters the loaded fonts lack, such as CJK and symbols. |
+| `intl` | All four of the above. |
+| `mono-font` | A bundled monospaced font for code, terminals and inline code. |
+| `png`, `jpeg`, `gif`, `webp`, or `images` for all four | Decoding images in that format. |
+| `accesskit`, `accesskit-winit` | The accessibility tree for screen readers, through AccessKit. |
+| `themes` | Task Proxy's 48 themes. |
+
+Fabric UI is made of these crates, each published on its own, and each usable without the rest:
+
+| Crate | What it does |
+|:---|:---|
+| [`fabric_text`](https://crates.io/crates/fabric_text) | Fonts with fallback, layout into lines of shaped glyphs, and the glyph atlas. |
+| [`fabric_font`](https://crates.io/crates/fabric_font) | Font reading and glyph rasterizing: TrueType and CFF outlines, character maps, kerning, and colour glyphs. |
+| [`fabric_shape`](https://crates.io/crates/fabric_shape) | Text shaping: OpenType GSUB and GPOS, complex scripts, and Arabic letter forms. |
+| [`fabric_bidi`](https://crates.io/crates/fabric_bidi) | The Unicode Bidirectional Algorithm (UAX #9). |
+| [`fabric_unicode`](https://crates.io/crates/fabric_unicode) | Unicode character data: marks, emoji, line breaks, scripts and normalisation. |
+| [`fabric_geom`](https://crates.io/crates/fabric_geom) | Points, rectangles and colours. |
+| [`fabric_png`](https://crates.io/crates/fabric_png), [`fabric_jpeg`](https://crates.io/crates/fabric_jpeg), [`fabric_gif`](https://crates.io/crates/fabric_gif), [`fabric_webp`](https://crates.io/crates/fabric_webp) | Image decoders, with no dependencies. |
+| [`fabric_gtk`](https://crates.io/crates/fabric_gtk) | Fabric UI in a GTK 3 window on Linux, with GTK's input and IME. |
+
+Our other open source libraries are listed on [Fabric Crates](/fabric-crates).
 
 </webui-page-segment>
 

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-W5621ECL1V"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-W5621ECL1V');
+		}
+	</script>
+	<title>Fabric Crates: Our open source Rust libraries</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.webp?v=2d17f27770" rel="icon" type="image/webp" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=502eea9954">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/pixelify-sans.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=71cfa07b25" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#4a2370" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Every open source Fabric crate we publish for Rust: Fabric UI, Fabric Media, Fabric Recorder, and Fabric Highlight, with links to each on crates.io.">
+
+	<meta property="og:image" content="https://www.wyrdloom.com/Logo.webp">
+	<meta property="og:title" content="Fabric Crates: Our open source Rust libraries">
+	<meta property="og:url" content="https://www.wyrdloom.com/fabric-crates">
+	<meta property="og:description" content="Every open source Fabric crate we publish for Rust: Fabric UI, Fabric Media, Fabric Recorder, and Fabric Highlight, with links to each on crates.io.">
+	<link rel="canonical" href="https://www.wyrdloom.com/fabric-crates" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/social-links.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="4f0ebec48f">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<p>Building Fabric Engine and Fabric Creator, we write our own libraries rather than pull in outside crates wherever we can: fewer dependencies means less supply-chain risk, and every app carries only what it uses. The libraries that are useful beyond our engine are open source, licensed MIT OR Apache-2.0, and published on crates.io for any Rust project.</p>
+<p>Each library is split into small crates by feature, so a project depends on the umbrella crate and turns on only the features it needs.</p>
+<table><thead><tr><th style="text-align: left">Library</th><th style="text-align: left">What it does</th><th style="text-align: left">Start with</th></tr></thead><tbody>
+<tr><td style="text-align: left"><a href="/fabric-ui">Fabric UI</a></td><td style="text-align: left">An immediate-mode GUI widget library for desktop tools, drawn with wgpu, with its own fonts, text shaping and image decoders.</td><td style="text-align: left"><a href="https://crates.io/crates/fabric_ui"><code>fabric_ui</code></a></td></tr>
+<tr><td style="text-align: left"><a href="/fabric-media">Fabric Media</a></td><td style="text-align: left">Audio and video: decoders, containers, audio output and playback.</td><td style="text-align: left"><a href="https://crates.io/crates/fabric_media"><code>fabric_media</code></a></td></tr>
+<tr><td style="text-align: left"><a href="/fabric-recorder">Fabric Recorder</a></td><td style="text-align: left">Video recording: frames encoded and paced, with a soundtrack and a poster.</td><td style="text-align: left"><a href="https://crates.io/crates/fabric_recorder"><code>fabric_recorder</code></a></td></tr>
+<tr><td style="text-align: left"><a href="/fabric-highlight">Fabric Highlight</a></td><td style="text-align: left">Syntax highlighting with Sublime Text syntax definitions, run by its own engine. Coming soon.</td><td style="text-align: left"><code>fabric_highlight</code> (not yet published)</td></tr>
+</tbody></table>
+
+<h2>Fabric UI</h2>
+
+<p>Source: <a href="https://github.com/Wyrdloom/FabricUI">github.com/Wyrdloom/FabricUI</a>. See the <a href="/fabric-ui">Fabric UI guides</a>.</p>
+<table><thead><tr><th style="text-align: left">Crate</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_ui"><code>fabric_ui</code></a></td><td style="text-align: left">The widget library: widgets, layout, themes, accessibility, and rendering with wgpu.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_text"><code>fabric_text</code></a></td><td style="text-align: left">Text: fonts with fallback, layout into lines of shaped glyphs, and the glyph atlas.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_font"><code>fabric_font</code></a></td><td style="text-align: left">Font reading and glyph rasterizing: TrueType and CFF outlines, character maps, metrics, kerning, and colour glyphs.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_shape"><code>fabric_shape</code></a></td><td style="text-align: left">Text shaping: OpenType GSUB and GPOS, Indic, Khmer, Myanmar and Universal shapers, and Arabic letter forms.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_bidi"><code>fabric_bidi</code></a></td><td style="text-align: left">The Unicode Bidirectional Algorithm (UAX #9), for right-to-left and mixed text.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_unicode"><code>fabric_unicode</code></a></td><td style="text-align: left">Unicode character data: marks, emoji, line breaks, bidi classes, scripts, Arabic joining, and normalisation.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_geom"><code>fabric_geom</code></a></td><td style="text-align: left">Points, rectangles and colours.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_png"><code>fabric_png</code></a></td><td style="text-align: left">A PNG decoder with its own DEFLATE.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_jpeg"><code>fabric_jpeg</code></a></td><td style="text-align: left">A JPEG decoder: baseline and progressive.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_gif"><code>fabric_gif</code></a></td><td style="text-align: left">A GIF decoder, with its own LZW and every frame of an animation.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_webp"><code>fabric_webp</code></a></td><td style="text-align: left">A WebP decoder: lossy, lossless, alpha and animation.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_gtk"><code>fabric_gtk</code></a></td><td style="text-align: left">Fabric UI in a GTK 3 window on Linux, with GTK's input (IME too).</td></tr>
+</tbody></table>
+
+<h2>Fabric Media</h2>
+
+<p>Source: <a href="https://github.com/Wyrdloom/FabricMedia">github.com/Wyrdloom/FabricMedia</a>. See <a href="/fabric-media">Fabric Media</a>.</p>
+<table><thead><tr><th style="text-align: left">Crate</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_media"><code>fabric_media</code></a></td><td style="text-align: left">The umbrella crate: each format behind a feature, and <code>decode_audio</code> for any file.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_audio"><code>fabric_audio</code></a></td><td style="text-align: left">Audio output on each OS (ALSA, WASAPI, Core Audio), a player, and a mixer.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_wav"><code>fabric_wav</code></a></td><td style="text-align: left">A WAV decoder: PCM and floating point samples.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_flac"><code>fabric_flac</code></a></td><td style="text-align: left">A FLAC decoder.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_mp3"><code>fabric_mp3</code></a></td><td style="text-align: left">An MP3 decoder: MPEG-1, 2 and 2.5 audio, Layers I, II and III.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_vorbis"><code>fabric_vorbis</code></a></td><td style="text-align: left">A Vorbis decoder.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_opus"><code>fabric_opus</code></a></td><td style="text-align: left">An Opus decoder: SILK, CELT and hybrid.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_vp8"><code>fabric_vp8</code></a></td><td style="text-align: left">A VP8 video decoder.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_vp9"><code>fabric_vp9</code></a></td><td style="text-align: left">A VP9 video decoder, profiles 0 to 3.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_av1"><code>fabric_av1</code></a></td><td style="text-align: left">An AV1 video decoder, main and high profiles.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_ogg"><code>fabric_ogg</code></a></td><td style="text-align: left">The Ogg container.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_mp4"><code>fabric_mp4</code></a></td><td style="text-align: left">MP4 and QuickTime (MOV) reading, and MP4 writing.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_matroska"><code>fabric_matroska</code></a></td><td style="text-align: left">Matroska and WebM reading.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_system_codecs"><code>fabric_system_codecs</code></a></td><td style="text-align: left">H.264, HEVC and AAC through the computer's own decoders and encoders.</td></tr>
+</tbody></table>
+
+<h2>Fabric Recorder</h2>
+
+<p>Source: <a href="https://github.com/Wyrdloom/FabricRecorder">github.com/Wyrdloom/FabricRecorder</a>. See <a href="/fabric-recorder">Fabric Recorder</a>.</p>
+<table><thead><tr><th style="text-align: left">Crate</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_recorder"><code>fabric_recorder</code></a></td><td style="text-align: left">Video recording: frames encoded by the computer's own encoder or piped to ffmpeg, paced, with a soundtrack and a poster.</td></tr>
+</tbody></table>
+
+<h2>Fabric Highlight</h2>
+
+<p>Fabric Highlight's crates aren't on crates.io yet, so their crates.io links will work once they're published. Each crate has its own repository. See <a href="/fabric-highlight">Fabric Highlight</a>.</p>
+<table><thead><tr><th style="text-align: left">Crate</th><th style="text-align: left">What it does</th><th style="text-align: left">Source</th></tr></thead><tbody>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_highlight"><code>fabric_highlight</code></a></td><td style="text-align: left">The engine: reads <code>.sublime-syntax</code> files and highlights line by line as Sublime Text 4 does.</td><td style="text-align: left"><a href="https://github.com/Wyrdloom/FabricHighlighter">FabricHighlighter</a></td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_syntaxes"><code>fabric_syntaxes</code></a></td><td style="text-align: left">The bundled syntaxes, compiled ahead, each with its licence.</td><td style="text-align: left"><a href="https://github.com/Wyrdloom/FabricSyntax">FabricSyntax</a></td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_regex"><code>fabric_regex</code></a></td><td style="text-align: left">Regular expressions: a backtracking matcher reading .NET's or Oniguruma's syntax.</td><td style="text-align: left"><a href="https://github.com/Wyrdloom/FabricRegex">FabricRegex</a></td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_yaml"><code>fabric_yaml</code></a></td><td style="text-align: left">A YAML 1.2 reader, with each value's line.</td><td style="text-align: left"><a href="https://github.com/Wyrdloom/FabricYaml">FabricYaml</a></td></tr>
+</tbody></table>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<img src="/Logo.webp" alt="Wyrdloom Studios" width="160" height="160" />
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Fabric Crates</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Our open source Rust libraries</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-alert show variant="info">Example Account Panel</webui-alert>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2026" company="Wyrdloom Studios">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="6f2954c2-620b-4769-af14-8de42724e02e"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Wyrdloom Studios</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Wyrdloom Studios</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<app-social-links class="mb-2"></app-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

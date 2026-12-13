@@ -34,3 +34,11 @@
 
     Look forward to updates on the development of Fabric Engine, and stay tuned for more information on how we are using it to create our games and tools!
 </webui-page-segment>
+
+<webui-page-segment elevation="10">
+    <h2>Open source crates</h2>
+    <p>The engine itself is ours alone, but the libraries we build for it that are useful anywhere are open source and on crates.io: Fabric UI for interfaces, Fabric Media for audio and video, Fabric Recorder for recording video, and Fabric Highlight for syntax highlighting.</p>
+    <webui-flex wrap class="mt-3">
+        <webui-button theme="primary" href="/fabric-crates">See every Fabric crate</webui-button>
+    </webui-flex>
+</webui-page-segment>

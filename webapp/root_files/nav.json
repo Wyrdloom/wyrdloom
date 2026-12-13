@@ -49,5 +49,31 @@
                 "url": "/fabric-ui/integration"
             }
         ]
+    },
+    {
+        "name": "Fabric Crates",
+        "icon": "circle_package|theme:info|backing|inverted",
+        "children": [
+            {
+                "name": "All Crates",
+                "icon": "list",
+                "url": "/fabric-crates"
+            },
+            {
+                "name": "Fabric Media",
+                "icon": "film",
+                "url": "/fabric-media"
+            },
+            {
+                "name": "Fabric Recorder",
+                "icon": "video",
+                "url": "/fabric-recorder"
+            },
+            {
+                "name": "Fabric Highlight",
+                "icon": "highlighter",
+                "url": "/fabric-highlight"
+            }
+        ]
     }
 ]

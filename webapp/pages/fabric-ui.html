@@ -83,14 +83,14 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/paper.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/side-by-side.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="a6fedfa0c8">
+	<meta name="webui-prerender" content="5b27fd1461">
 </head>
 
 <body>
 	<webui-app-config src="appConfig.json"></webui-app-config>
 	<webui-app data-removeclass=".nav|open;.shared|open">
 		<div data-prerendered>
-<p>Fabric UI is the widget library we built for our own tools: an immediate-mode GUI for Rust desktop apps, drawn with <a href="https://wgpu.rs">wgpu</a>. Fabric Creator's tool panels are made with it, and Faryn draws its on-screen text with it. It started inside Fabric Engine, and it's now a library of its own that any Rust project can use. It needs nothing beyond <code>wgpu</code>, <code>fontdue</code> and <code>bytemuck</code>, plus <code>winit</code> if you want its window input adapter.</p>
+<p>Fabric UI is the widget library we built for our own tools: an immediate-mode GUI for Rust desktop apps, drawn with <a href="https://wgpu.rs">wgpu</a>. Fabric Creator's tool panels are made with it, and Faryn draws its on-screen text with it. It started inside Fabric Engine, and it's now a library of its own that any Rust project can use. Its only outside dependencies are <code>wgpu</code> and <code>bytemuck</code>, plus <code>winit</code> for its window input adapter: its fonts, text shaping and image decoders are crates of our own (listed under Crates and features below).</p>
 <p>Every picture and video in these guides is drawn by Fabric UI itself, and the code beside each one is the code that drew it.</p>
 
 <div>
@@ -123,6 +123,34 @@
 <li><a href="/fabric-ui/integration">Custom Widgets and Integration</a>: your own widgets, input, clipboard, rendering, and textures.</li>
 </ol>
 <p>Its source is on GitHub at <a href="https://github.com/Wyrdloom/FabricUI">github.com/Wyrdloom/FabricUI</a>.</p>
+
+<h2>Crates and features</h2>
+
+<p>Add <a href="https://crates.io/crates/fabric_ui"><code>fabric_ui</code></a> from crates.io. By default it draws Latin, Greek and Cyrillic text with the fonts it's given, and fills its input from winit. Turn on only what your app needs:</p>
+<table><thead><tr><th style="text-align: left">Feature</th><th style="text-align: left">Adds</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>winit</code> (default)</td><td style="text-align: left">Fabric UI's input filled from winit window events.</td></tr>
+<tr><td style="text-align: left"><code>bidi</code></td><td style="text-align: left">Right-to-left and mixed text, such as Hebrew and Arabic, in visual order.</td></tr>
+<tr><td style="text-align: left"><code>arabic</code></td><td style="text-align: left">Arabic letters in their joined forms.</td></tr>
+<tr><td style="text-align: left"><code>color-emoji</code></td><td style="text-align: left">Emoji in colour.</td></tr>
+<tr><td style="text-align: left"><code>system-fonts</code></td><td style="text-align: left">The system's fonts fill in characters the loaded fonts lack, such as CJK and symbols.</td></tr>
+<tr><td style="text-align: left"><code>intl</code></td><td style="text-align: left">All four of the above.</td></tr>
+<tr><td style="text-align: left"><code>mono-font</code></td><td style="text-align: left">A bundled monospaced font for code, terminals and inline code.</td></tr>
+<tr><td style="text-align: left"><code>png</code>, <code>jpeg</code>, <code>gif</code>, <code>webp</code>, or <code>images</code> for all four</td><td style="text-align: left">Decoding images in that format.</td></tr>
+<tr><td style="text-align: left"><code>accesskit</code>, <code>accesskit-winit</code></td><td style="text-align: left">The accessibility tree for screen readers, through AccessKit.</td></tr>
+<tr><td style="text-align: left"><code>themes</code></td><td style="text-align: left">Task Proxy's 48 themes.</td></tr>
+</tbody></table>
+<p>Fabric UI is made of these crates, each published on its own, and each usable without the rest:</p>
+<table><thead><tr><th style="text-align: left">Crate</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_text"><code>fabric_text</code></a></td><td style="text-align: left">Fonts with fallback, layout into lines of shaped glyphs, and the glyph atlas.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_font"><code>fabric_font</code></a></td><td style="text-align: left">Font reading and glyph rasterizing: TrueType and CFF outlines, character maps, kerning, and colour glyphs.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_shape"><code>fabric_shape</code></a></td><td style="text-align: left">Text shaping: OpenType GSUB and GPOS, complex scripts, and Arabic letter forms.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_bidi"><code>fabric_bidi</code></a></td><td style="text-align: left">The Unicode Bidirectional Algorithm (UAX #9).</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_unicode"><code>fabric_unicode</code></a></td><td style="text-align: left">Unicode character data: marks, emoji, line breaks, scripts and normalisation.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_geom"><code>fabric_geom</code></a></td><td style="text-align: left">Points, rectangles and colours.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_png"><code>fabric_png</code></a>, <a href="https://crates.io/crates/fabric_jpeg"><code>fabric_jpeg</code></a>, <a href="https://crates.io/crates/fabric_gif"><code>fabric_gif</code></a>, <a href="https://crates.io/crates/fabric_webp"><code>fabric_webp</code></a></td><td style="text-align: left">Image decoders, with no dependencies.</td></tr>
+<tr><td style="text-align: left"><a href="https://crates.io/crates/fabric_gtk"><code>fabric_gtk</code></a></td><td style="text-align: left">Fabric UI in a GTK 3 window on Linux, with GTK's input and IME.</td></tr>
+</tbody></table>
+<p>Our other open source libraries are listed on <a href="/fabric-crates">Fabric Crates</a>.</p>
 
 
 <p>Get started</p>
