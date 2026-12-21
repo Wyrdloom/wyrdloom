@@ -33,7 +33,7 @@
         paint() {
             const t = this;
             const faces = colors[t.color] || colors.gold;
-            t._faces.forEach((face, index) => face.setAttribute('fill', faces[index]));
+            t._faces.forEach((face, index) => { face.setAttribute('fill', faces[index]); });
         },
         shadowTemplate: `
 <svg viewBox="0 0 28 28"><path d="M14 2 26 8 14 14 2 8Z"/><path d="M2 8 14 14 14 26 2 20Z"/><path d="M26 8 14 14 14 26 26 20Z"/></svg>
