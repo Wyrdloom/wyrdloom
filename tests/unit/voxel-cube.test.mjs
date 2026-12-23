@@ -5,9 +5,9 @@ const faces = cube => cube.evaluate(el => [...el.shadowRoot.querySelectorAll('pa
 test('app-voxel-cube draws a cube in the color it is given, hidden from screen readers', async ({ page }) => {
     await openPage(page, '/');
     const cubes = page.locator('app-voxel-cube');
-    await expect(cubes).toHaveCount(3);
+    await expect(cubes).toHaveCount(4);
     await expect(cubes.first()).toHaveAttribute('aria-hidden', 'true');
-    await expect.poll(() => faces(cubes.nth(1))).toEqual(['#73b085', '#4c9438', '#236637']);
+    await expect.poll(() => faces(page.locator('app-voxel-cube[color="green"]'))).toEqual(['#73b085', '#4c9438', '#236637']);
 });
 
 test('app-voxel-cube repaints when its color changes, and falls back to gold', async ({ page }) => {

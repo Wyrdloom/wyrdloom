@@ -10,6 +10,11 @@
         "url": "/faryn"
     },
     {
+        "name": "Pocket Goo",
+        "icon": "circle_joystick|theme:warning|backing|inverted",
+        "url": "/pocket-goo"
+    },
+    {
         "name": "Engine",
         "icon": "circle_cube|theme:secondary|backing|inverted",
         "url": "/fabric"
