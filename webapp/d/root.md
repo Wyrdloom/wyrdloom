@@ -1,9 +1,9 @@
-<webui-data data-page-title="{APP_NAME}" data-page-subtitle="" data-page-description="Wyrdloom Studios makes Faryn, a voxel action-adventure with a free demo on Steam, and Pocket Goo, small free games for your browser."></webui-data>
+<webui-data data-page-title="{APP_NAME}" data-page-subtitle="" data-page-description="Wyrdloom Studios makes Faryn, an action-adventure with a free demo on Steam, and Pocket Goo, small free games for your browser."></webui-data>
 
 <webui-sideimage src="/Logo.webp" alt="Wyrdloom Studios logo: a voxel world half made, its other half arriving on three threads of fate" class="my-3">
     <webui-page-segment class="container">
-        <h2>We build worlds, voxel by voxel.</h2>
-        <p>Welcome to the official website for Wyrdloom Studios. We are a game development studio hard at work on Faryn, built on Fabric Engine, our own engine written in Rust. It's still very early, and the first demo is free to play on Steam.</p>
+        <h2>We build worlds from the ground up.</h2>
+        <p>Welcome to the official website for Wyrdloom Studios. We are a game development studio hard at work on Faryn, built on Fabric Engine, our own engine written in Rust, which we're overhauling toward more realistic visuals and animations. It's still very early, and the first demo is free to play on Steam.</p>
         <p>Only have a minute? Pocket Goo is our home for small games that play right in your browser, free and with nothing to install.</p>
         <webui-flex wrap class="mt-3">
             <webui-button theme="primary" start-icon="steam" href="https://store.steampowered.com/app/4514940/Faryn/">Play the Faryn demo</webui-button>

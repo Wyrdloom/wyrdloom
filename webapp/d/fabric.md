@@ -8,7 +8,7 @@
 
 <webui-page-segment elevation="10">
     <h2>Fabric Creator</h2>
-    <p>Fabric Creator is our desktop editor, built on Fabric Engine. Every model, map, and room in Faryn is made and tested in it, drawn by the same ray-traced voxel renderer the game uses.</p>
+    <p>Fabric Creator is our desktop editor, built on Fabric Engine. Every model, map, and room in Faryn is made and tested in it, drawn by the same renderer the game uses.</p>
     <webui-gallery card-width="150">
         <webui-image-stack title="Fabric Creator's Game view" rotate offset-x="48" offset-y="36">
             <img src="/img/fabric/creator-game-render.webp" alt="Fabric Creator's Render View, playing Faryn in the Game view">
@@ -30,7 +30,7 @@
 </webui-page-segment>
 
 <webui-page-segment elevation="10">
-    Fabric Engine is currently in the early stages of development, and we are focused on building out the core systems and features that will form the foundation of our engine. This includes things like rendering, physics, input handling, and more. We are also working on creating a robust set of tools and workflows to make it easy for our team to create and iterate on game content.
+    Fabric Engine is currently in the early stages of development, and is in the middle of a major overhaul toward more realistic visuals and animations. We are focused on building out the core systems and features that will form the foundation of our engine. This includes things like rendering, physics, input handling, and more. We are also working on creating a robust set of tools and workflows to make it easy for our team to create and iterate on game content.
 
     Look forward to updates on the development of Fabric Engine, and stay tuned for more information on how we are using it to create our games and tools!
 </webui-page-segment>
